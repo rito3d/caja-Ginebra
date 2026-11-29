@@ -85,6 +85,8 @@ section.entra>*:nth-child(2){animation-delay:40ms}section.entra>*:nth-child(3){a
 .totalGrande{text-align:center;margin:10px 0 6px}
 .totalGrande small{display:block;color:var(--gris);font-weight:700;letter-spacing:.6px;font-size:13px}
 .totalGrande b{display:block;color:var(--azul);font-size:42px;line-height:1.15}
+.trato{display:flex;gap:8px;align-items:stretch}.trato input{flex:1;min-width:0}
+.trato button{flex:none;min-width:72px;border-radius:14px;background:var(--moradoSuave);color:var(--tarj);font-weight:800;font-size:16px;padding:0 12px}
 .pagos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .pagos button{padding:15px 4px;font-size:16px}
 .efec{background:var(--amarillo);color:var(--txt)!important}
@@ -208,9 +210,8 @@ input.con-teclado:focus{border-color:var(--tarj);box-shadow:0 0 0 3px #e4d9fb}
 .avisoDebo{background:#fff7e6;border-color:#d97706;cursor:pointer}
 .turno{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .turno label{margin-top:0}
-.turnoLinea{display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;margin:-4px 0 12px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.55);color:var(--gris);font-size:14px;text-align:center}
+.turnoLinea{display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;margin:-4px 0 12px;padding:12px 14px;border-radius:16px;background:var(--amarillo);border:2px solid #f59e0b;box-shadow:0 6px 16px rgba(245,158,11,.25);color:var(--txt);font-size:15px;text-align:center}
 .turnoLinea b{color:var(--txt);font-weight:700}
-.turnoLinea button{background:none;color:var(--tarj);font-size:13px;padding:6px 8px;text-decoration:underline}
 @media (max-width:480px){.turno{grid-template-columns:1fr}.turno>div+div label{margin-top:4px}}
 </style>
 </head>
@@ -267,8 +268,6 @@ input.con-teclado:focus{border-color:var(--tarj);box-shadow:0 0 0 3px #e4d9fb}
     <h2>Cierre de caja</h2>
     <label for="fechaCierre">Día</label>
     <input type="date" id="fechaCierre">
-    <label for="grupoCierre">Grupo de cocina</label>
-    <select id="grupoCierre"></select>
   </div>
   <div id="cierre"></div>
   <div class="card">
@@ -362,7 +361,7 @@ input.con-teclado:focus{border-color:var(--tarj);box-shadow:0 0 0 3px #e4d9fb}
     <p class="det" style="margin-top:0">Para empezar una caja nueva (otro grupo, otro menú) o borrar lo que hiciste probando la app.</p>
     <button class="rojo btnReiniciar" style="width:100%;padding:15px">🔄 Reiniciar caja</button>
   </div>
-  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.3 · funciona sin internet</p>
+  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.4 · funciona sin internet</p>
 </section>
 </main>
 
@@ -446,8 +445,8 @@ input.con-teclado:focus{border-color:var(--tarj);box-shadow:0 0 0 3px #e4d9fb}
   <h3>🛒 Carrito</h3>
   <div id="listaExtras"></div>
   <div id="carritoItems"></div>
-  <label for="cliente">👤 Nombre de la persona</label>
-  <input id="cliente" list="nombres" autocomplete="off" placeholder="Ej.: Hna. María (obligatorio para fiado)">
+  <label for="cliente">👤 Nombre de la persona <span style="color:var(--rojo)">(obligatorio)</span></label>
+  <div class="trato"><button type="button" id="btnTrato" aria-label="Cambiar entre Hno. y Hna.">Hno.</button><input id="cliente" list="nombres" autocomplete="off" placeholder="Ej.: María"></div>
   <datalist id="nombres"></datalist>
   <div class="totalGrande"><small>TOTAL</small><b id="totalVenta">0.00</b></div>
   <div class="pagos">
@@ -524,8 +523,7 @@ function pintarTurno(){
   if(listo){if(card.parentElement!==$('turnoEnAjustes'))$('turnoEnAjustes').append(card);$('turnoTit').textContent='👥 Turno actual';$('btnTurno').classList.add('oculto')}
   else{if(linea.nextElementSibling!==card)$('v-vender').insertBefore(card,linea.nextSibling);$('turnoTit').textContent='Turno de hoy';$('btnTurno').classList.remove('oculto')}
   linea.classList.toggle('oculto',!listo);
-  linea.innerHTML=listo?(db.cfg.grupo?`<span>👥 <b>${esc(db.cfg.grupo)}</b></span>`:'')+`<span>👤 Atiende: <b>${esc(db.cfg.cajero)}</b></span><button type="button" id="btnCambiarTurno">Cambiar</button>`:'';
-  if(listo)$('btnCambiarTurno').onclick=()=>verVista('ajustes');
+  linea.innerHTML=listo?(db.cfg.grupo?`<span>👥 <b>${esc(db.cfg.grupo)}</b></span>`:'')+`<span>👤 Atiende: <b>${esc(db.cfg.cajero)}</b></span>`:'';
 }
 $('btnTurno').onclick=()=>{
   const n=$('tCajero').value.trim();if(n!==db.cfg.cajero)$('tCajero').onchange({target:$('tCajero')});
@@ -664,8 +662,33 @@ $('btnOtro').onclick=()=>{
     cerrar();pintarVender();aviso('Añadido: '+cant+'× '+n+' a '+dinero(p))};
   calc();$('mOtro').classList.add('ver');setTimeout(()=>iN.focus(),150);
 };
+/* ---------- Nombre en el carrito: obligatorio, con Hno./Hna. automático ---------- */
+/* Se escribe solo el nombre; Hno. o Hna. se pone solo según el nombre (se puede tocar para cambiarlo). */
+let tratoManual=false;
+const RX_TRATO=/^\s*(hn[oa]s?\.?|herman[oa]s?)\s+/i;
+const FEM_EXC=['luca','noa','josua','joshua','elia','nicola','andrea','santiago','jeremias','tobias','matias','elias','isaias','zacarias','ezequias','jonas','tomas','nicolas'];
+const MASC_EXC=['raquel','isabel','ruth','rut','carmen','mercedes','pilar','ester','esther','abigail','miriam','noemi','beatriz','dolores','consuelo','rocio','luz','sol','maribel','yuli','nelly','betty','sulay','ingrid','lourdes','karen','iris','edith','jasmin','yasmin','belen','ines','flor','mabel','sharon','evelyn','madeleine','nicole','michelle','jacqueline','yaneth','janeth','yenny','jenny','lucy','arely','nely','ana','ivonne','doris','gladys','liz','beth','abby'];
+function tratoPorNombre(n){
+  const p=(n.trim().split(/\s+/)[0]||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(!p)return 'Hno.';
+  if(FEM_EXC.includes(p))return 'Hno.';
+  if(MASC_EXC.includes(p)||/a$/.test(p))return 'Hna.';
+  return 'Hno.';
+}
+function pintarTrato(){
+  const i=$('cliente'),m=i.value.match(RX_TRATO);
+  if(m){ // eligió un nombre guardado que ya trae Hno./Hna.
+    $('btnTrato').textContent=/a/i.test(m[1].replace(/^h(n|erman)/i,'').charAt(0))?'Hna.':'Hno.';
+    i.value=i.value.replace(RX_TRATO,'');tratoManual=true;return}
+  if(!tratoManual)$('btnTrato').textContent=tratoPorNombre(i.value);
+}
+$('cliente').addEventListener('input',pintarTrato);
+$('cliente').addEventListener('change',pintarTrato);
+$('btnTrato').onclick=()=>{tratoManual=true;$('btnTrato').textContent=$('btnTrato').textContent==='Hna.'?'Hno.':'Hna.'};
+function nombreCliente(){pintarTrato();const n=$('cliente').value.trim().replace(/\s+/g,' ').replace(/(^|\s)(\p{Ll})/gu,(x,e,l)=>e+l.toUpperCase());return n?$('btnTrato').textContent+' '+n:''}
+function limpiarCliente(){$('cliente').value='';tratoManual=false;$('btnTrato').textContent='Hno.'}
 document.querySelectorAll('[data-pago]').forEach(b=>b.onclick=()=>{
-  if(b.dataset.pago==='fiado'&&!$('cliente').value.trim()){$('cliente').focus();return aviso('Para fiado escribe el nombre de la persona')}
+  if(!$('cliente').value.trim()){$('cliente').focus();return aviso('Escribe el nombre de la persona')}
   cerrarCarrito();setTimeout(()=>vender(b.dataset.pago),180)});
 async function vender(metodo){
   const items=[...db.menus.filter(m=>carrito[m.id]>0).map(m=>({nombre:m.nombre,precio:m.precio,cant:carrito[m.id]})),
@@ -673,8 +696,8 @@ async function vender(metodo){
     ...extras.map(x=>({nombre:x.nombre,precio:x.precio,cant:x.cant,especial:true,...(x.plato?{}:{noPlato:true})}))];
   if(!items.length)return aviso('Elige al menos un menú o acompañamiento con ＋');
   if(!turnoOk())return;
-  const cliente=$('cliente').value.trim();
-  if(metodo==='fiado'&&!cliente){$('cliente').focus();return aviso('Para fiado escribe el nombre de la persona')}
+  const cliente=nombreCliente();
+  if(!cliente){abrirCarrito();setTimeout(()=>$('cliente').focus(),200);return aviso('Escribe el nombre de la persona')}
   const total=items.reduce((s,i)=>s+i.precio*i.cant,0);
   if(metodo==='fiado'){
     const elec=await new Promise(r=>preguntar('📝 Fiado de '+cliente,'Total '+dinero(total)+'. ¿Paga algo ahora?',[
@@ -698,7 +721,7 @@ async function vender(metodo){
   if(caja){v.recibido=caja.recibido;v.vuelto=caja.vuelto;
     if(caja.debo>0){v.cliente=v.cliente||caja.nombre;v.vueltoDado=caja.entregado;v.vueltoDebe=caja.debo;apuntarVuelto(v.cliente,caja.debo,v.num,v.id)}}
   if(partes)v.partes=partes;
-  db.ventas.push(v);guardar();carrito={};extras=[];carritoA={};$('cliente').value='';
+  db.ventas.push(v);guardar();carrito={};extras=[];carritoA={};limpiarCliente();
   pintarVender();
   despuesDeCobrar(docVenta(v),(metodo==='fiado'?'📝 Apuntado como fiado: ':'✔ Cobrado: ')+dinero(total));
 }
@@ -711,7 +734,7 @@ function venderParcial(items,total,cliente,pp){
     pagado:true,pagoMetodo:m,pagoFecha:hoy(),pagoTs:ts};
   const f={id:uid(),num:v.num,ts:ts+1,fecha:hoy(),cliente,items:[{nombre:'Resto de la boleta Nº '+v.num,precio:resto,cant:1}],
     total:resto,metodo:'fiado',grupo:g,cajero:cj,sinPlatos:true,pagado:false,pagoMetodo:null,pagoFecha:null,pagoTs:null};
-  db.ventas.push(v,f);guardar();carrito={};extras=[];carritoA={};$('cliente').value='';pintarVender();
+  db.ventas.push(v,f);guardar();carrito={};extras=[];carritoA={};limpiarCliente();pintarVender();
   const doc=docVenta(v);doc.total=total;doc.pagadoAhora=pagado;doc.debe=resto;doc.partes=pp;doc.metodo='mixto';
   despuesDeCobrar(doc,'✔ Pagó '+dinero(pagado)+' · 📝 queda debiendo '+dinero(resto));
 }
@@ -949,7 +972,6 @@ function cobrar(vs,nombre,abono){
 
 /* ---------- Cierre ---------- */
 $('fechaCierre').onchange=pintarCierre;
-$('grupoCierre').onchange=pintarCierre;
 /* g = '' → todos los grupos; si no, solo ese grupo */
 function datosCierre(f,g=''){
   const de=(v,k)=>!g||(v[k]||'')===g;
@@ -983,14 +1005,9 @@ function datosCierre(f,g=''){
     cajeroTxt:cajeros.length?cajeros.join(', '):(db.cfg.cajero||'—'),
     deudaTotal:pendientes().filter(v=>de(v,'grupo')).reduce((s,v)=>s+v.total,0)};
 }
-function cierreActual(){return datosCierre($('fechaCierre').value||hoy(),$('grupoCierre').value)}
+function cierreActual(){return datosCierre($('fechaCierre').value||hoy())}
 function pintarCierre(){
   if(!$('fechaCierre').value)$('fechaCierre').value=hoy();
-  const f=$('fechaCierre').value,s=$('grupoCierre'),antes=s.value;
-  const delDia=db.ventas.filter(v=>v.fecha===f||v.pagoFecha===f).flatMap(v=>[v.grupo,v.pagoFecha===f?v.pagoGrupo:'']);
-  const lista=unicos([...delDia,...db.grupos]);
-  s.innerHTML='<option value="">Todos los grupos</option>'+lista.map(g=>`<option>${esc(g)}</option>`).join('');
-  s.value=lista.includes(antes)?antes:'';
   const pt=papelTicket();$('txtPapelTicket').textContent='ticket '+pt+' mm';
   const d=cierreActual(),c=$('cierre');
   const lista2=(arr,fn)=>arr.length?arr.map(fn).join(''):'<div class="vacio">Ninguno</div>';
@@ -1377,7 +1394,7 @@ $('fileImport').onchange=async e=>{
 /* 3 niveles: nueva caja (borra platos, ventas y fiados; conserva grupos/logo), borrar ventas de prueba (conserva ajustes), todo de fábrica. */
 function limpiarTurno(){
   db.cfg.grupo='';db.cfg.cajero='';db.acomp={fecha:hoy(),lista:[]};
-  carrito={};carritoA={};extras=[];$('cliente').value='';
+  carrito={};carritoA={};extras=[];limpiarCliente();
 }
 function trasReiniciar(msg,irAjustes){
   guardar();aviso(msg);verVista(irAjustes?'ajustes':'vender');
@@ -1402,7 +1419,7 @@ function reiniciarCaja(){
     {t:'🧪 Borrar ventas de prueba',c:'rojo',f:()=>confirmarBorrado('🧪 Borrar ventas de prueba','Se borrarán '+nv+' venta(s)'+extra+'.','🗑 Borrar ventas',()=>{
       db.ventas=[];db.vueltos=[];db.cfg.numSig=1;limpiarTurno();trasReiniciar('✔ Ventas borradas. Boleta N.º 1.')})},
     {t:'🏭 Todo de fábrica',c:'rojo',f:()=>confirmarBorrado('🏭 Todo de fábrica','Se borrará TODO: ventas, fiados, menús, grupos, responsables, logo y datos de la boleta.','🗑 Borrar todo',()=>{
-      try{localStorage.removeItem(KEY)}catch(e){}db=cargar();carrito={};carritoA={};extras=[];$('cliente').value='';
+      try{localStorage.removeItem(KEY)}catch(e){}db=cargar();carrito={};carritoA={};extras=[];limpiarCliente();
       trasReiniciar('✔ App como nueva. Pon tus menús y grupos.',true)})}
   ]);
 }
