@@ -330,15 +330,8 @@ input.con-teclado:focus{border-color:var(--tarj);box-shadow:0 0 0 3px #e4d9fb}
   </div>
   <div class="card">
     <h2>📱 QR de la iglesia para pagos</h2>
-    <p class="det" style="margin-top:0">Sube el código QR (TWINT u otro) de la iglesia. Al cobrar con «Tarjeta» se mostrará en grande para que la persona lo escanee.</p>
-    <div class="row" style="align-items:center">
-      <div id="qrPrev" class="logoPrev">Sin QR</div>
-      <div style="display:grid;gap:6px;flex:0 0 auto">
-        <button class="sec peq" id="btnQR">📷 Elegir QR</button>
-        <button class="rojo peq" id="btnQuitarQR">Quitar</button>
-      </div>
-    </div>
-    <input type="file" id="fileQR" accept="image/*" class="oculto">
+    <p class="det" style="margin-top:0">QR fijo de la iglesia (TWINT). Viene dentro de la app: sale igual en todos los teléfonos y no se puede cambiar. Al cobrar con «Tarjeta» se muestra en grande para que la persona lo escanee.</p>
+    <div class="row" style="align-items:center"><div id="qrPrev" class="logoPrev"></div></div>
   </div>
   <div class="card">
     <h2>Impresora</h2>
@@ -369,7 +362,7 @@ input.con-teclado:focus{border-color:var(--tarj);box-shadow:0 0 0 3px #e4d9fb}
     <p class="det" style="margin-top:0">Para empezar una caja nueva (otro grupo, otro menú) o borrar lo que hiciste probando la app.</p>
     <button class="rojo btnReiniciar" style="width:100%;padding:15px">🔄 Reiniciar caja</button>
   </div>
-  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.5 · funciona sin internet</p>
+  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.6 · funciona sin internet</p>
 </section>
 </main>
 
@@ -801,12 +794,13 @@ function pedirEfectivo(total,nombre,recibido){
     $('mCaja').classList.add('ver');setTimeout(()=>inp.focus(),150);
   });
 }
-/* Muestra el QR de la iglesia con el monto. Devuelve true si se confirmó el pago. Sin QR guardado, sigue directo. */
+/* QR fijo de la iglesia (TWINT): va dentro de la app, igual para todos y no se puede cambiar. */
+const QR_IGLESIA='data:image/png;base64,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';
+/* Muestra el QR de la iglesia con el monto. Devuelve true si se confirmó el pago. */
 function mostrarQR(monto,nombre,titulo){
-  if(!db.cfg.qr)return Promise.resolve(true);
   return new Promise(res=>{
     $('qrTit').textContent=titulo||'📱 Pago con QR / tarjeta';
-    $('qrImg').src=db.cfg.qr;$('qrMonto').textContent=dinero(monto);$('qrNombre').textContent=nombre?('Cliente: '+nombre):'';
+    $('qrImg').src=QR_IGLESIA;$('qrMonto').textContent=dinero(monto);$('qrNombre').textContent=nombre?('Cliente: '+nombre):'';
     const fin=x=>{$('mQR').classList.remove('ver');$('qrOk').onclick=$('qrNo').onclick=null;res(x)};
     $('qrOk').onclick=()=>fin(true);$('qrNo').onclick=()=>fin(false);
     $('mQR').classList.add('ver');
@@ -1326,7 +1320,7 @@ $('btnCompartir').onclick=async()=>{
 function pintarAjustes(){
   ['nombre','moneda','papel','direccion','telefono','mensaje','boleta','impresion'].forEach(k=>$('cfg'+k[0].toUpperCase()+k.slice(1)).value=db.cfg[k]);
   $('logoPrev').innerHTML=db.cfg.logo?`<img src="${db.cfg.logo}" alt="Logo">`:'Sin logo';
-  $('qrPrev').innerHTML=db.cfg.qr?`<img src="${db.cfg.qr}" alt="QR de la iglesia">`:'Sin QR';
+  $('qrPrev').innerHTML=`<img src="${QR_IGLESIA}" alt="QR de la iglesia">`;
   pintarEstadoBT();
   const eg=$('editGrupos');eg.innerHTML='';
   if(!db.grupos.length)eg.innerHTML='<div class="vacio">No hay grupos.</div>';
@@ -1373,16 +1367,6 @@ $('fileLogo').onchange=e=>{
   im.onload=()=>{const w=Math.min(480,im.width),h=Math.round(im.height*w/im.width),cv=document.createElement('canvas');
     cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);
     db.cfg.logo=cv.toDataURL('image/png');URL.revokeObjectURL(url);guardar();pintarAjustes();aviso('Logo guardado')};
-  im.onerror=()=>aviso('No se pudo leer esa imagen');im.src=url;
-};
-$('btnQR').onclick=()=>$('fileQR').click();
-$('btnQuitarQR').onclick=()=>{db.cfg.qr='';guardar();pintarAjustes()};
-$('fileQR').onchange=e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  const im=new Image(),url=URL.createObjectURL(f);
-  im.onload=()=>{const w=Math.min(700,im.width),h=Math.round(im.height*w/im.width),cv=document.createElement('canvas');
-    cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);
-    db.cfg.qr=cv.toDataURL('image/png');URL.revokeObjectURL(url);guardar();pintarAjustes();aviso('QR guardado')};
   im.onerror=()=>aviso('No se pudo leer esa imagen');im.src=url;
 };
 $('btnBT').onclick=async()=>{try{await btConectar();aviso('✔ Impresora conectada')}catch(e){if(e.name!=='NotFoundError')preguntar('No se pudo conectar',e.message||String(e),[],'Entendido')}};
