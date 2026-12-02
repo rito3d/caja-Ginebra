@@ -218,6 +218,50 @@ input.con-teclado:focus{border-color:var(--tarj);box-shadow:0 0 0 3px #e4d9fb}
 .turnoLinea{display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;margin:-4px 0 12px;padding:12px 14px;border-radius:16px;background:var(--amarillo);border:2px solid #f59e0b;box-shadow:0 6px 16px rgba(245,158,11,.25);color:var(--txt);font-size:15px;text-align:center}
 .turnoLinea b{color:var(--txt);font-weight:700}
 @media (max-width:480px){.turno{grid-template-columns:1fr}.turno>div+div label{margin-top:4px}}
+/* ---- Animaciones (guía Emil Kowalski: solo transform/opacity, <300 ms, ease-out, sin animar lo que se toca cien veces) ---- */
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes toque{from{transform:scale(.965)}to{transform:scale(1)}}
+@keyframes rebota{0%{transform:scale(1)}35%{transform:scale(1.16) rotate(-6deg)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes latir{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes resorte{0%{transform:scale(.6)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes anillo{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+@keyframes tiembla{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes brillo{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes carga{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes giro{from{transform:rotate(-120deg) scale(.6)}to{transform:rotate(0) scale(1)}}
+@keyframes latido{50%{transform:scale(1.02)}}
+@keyframes bajaCab{from{opacity:0;transform:translateY(-14px)}}
+@keyframes subeNav{from{opacity:0;transform:translateY(40px)}}
+header{animation:bajaCab 500ms 1000ms var(--ease-out) both}
+nav{animation:subeNav 550ms 1050ms var(--ease-drawer) both}
+nav button b{transition:opacity 200ms ease,filter 200ms ease,transform 300ms var(--ease-out)}
+nav button.on b{transform:translateY(-2px) scale(1.12)}
+.prod.toco{animation:toque 220ms var(--ease-out)}
+.prod.toco .badge{animation:pop 300ms var(--ease-out)}
+.fab.rebota{animation:rebota 420ms var(--ease-out)}
+.fab.rebota .num{animation:pop 300ms var(--ease-out)}
+.latir{display:inline-block;animation:latir 260ms var(--ease-out)}
+.fila.nueva{animation:sube 380ms var(--ease-out) both}
+.exito i{position:relative}
+.exito.ver i{animation:resorte 520ms var(--ease-out) both}
+.exito i:before{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid var(--amarillo);opacity:0}
+.exito.ver i:before{animation:anillo 650ms var(--ease-out) both}
+.modal.ver .botones>*{animation:sube 300ms var(--ease-out) both}
+.modal.ver .botones>*:nth-child(2){animation-delay:50ms}.modal.ver .botones>*:nth-child(3){animation-delay:90ms}.modal.ver .botones>*:nth-child(n+4){animation-delay:120ms}
+.vueltoBox.falta{animation:tiembla 320ms var(--ease-out)}
+.teclado button{transition:transform 100ms var(--ease-out),background-color 150ms ease}
+.teclado button:active{transform:scale(.94)}
+#btnTema.gira{animation:giro 450ms var(--ease-out)}
+.grande{position:relative;overflow:hidden}
+.grande:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);animation:brillo 1.3s .35s var(--ease-out) 1 both;pointer-events:none}
+.avisoDebo:not(.oculto){animation:latido 1.4s var(--ease-in-out) 2}
+.splash .barra{width:130px;height:5px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:30px;overflow:hidden;animation:sube 450ms 350ms var(--ease-out) both}
+.splash .barra i{display:block;height:100%;background:var(--amarillo);transform-origin:left;animation:carga 1000ms .1s var(--ease-in-out) both}
+@media (hover:hover){.prod:hover{transform:translateY(-2px)}.prod:hover:active{transform:scale(.97)}}
+/* Cambio de tema: círculo que se abre desde el botón */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* Modo oscuro (por defecto) · el botón ☀️/🌙 de la cabecera cambia a blanco */
 html[data-tema=oscuro]{color-scheme:dark;--fondo:#141836;--card:#202549;--txt:#fff;--gris:#aeb4dc;--linea:#343a66;--moradoSuave:#2a3060;--amarilloSuave:#3a3050;--azulTxt:#b9a7ff;--hdr:#151a3b}
 html[data-tema=oscuro] body{background:radial-gradient(120% 420px at 50% 0%,#2b1b57 0%,var(--fondo) 100%) no-repeat,var(--fondo)}
@@ -405,7 +449,7 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
     <p class="det" style="margin-top:0">Para empezar una caja nueva (otro grupo, otro menú) o borrar lo que hiciste probando la app.</p>
     <button class="rojo btnReiniciar" style="width:100%;padding:15px">🔄 Reiniciar caja</button>
   </div>
-  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.7 · funciona sin internet</p>
+  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.8 · funciona sin internet</p>
 </section>
 </main>
 
@@ -502,7 +546,7 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
   <div class="row" style="margin-top:8px"><button class="rojo" id="btnVaciar" style="padding:14px">🗑 Vaciar</button><button class="sec" id="btnSeguir" style="padding:14px">＋ Seguir añadiendo</button></div>
 </div></div>
 <div class="exito" id="exito"><i>✓</i></div>
-<div class="splash" id="splash"><div class="logo">⛪</div><h1>Caja <span>MMM</span></h1><p>Ginebra · funciona sin internet</p></div>
+<div class="splash" id="splash"><div class="logo">⛪</div><h1>Caja <span>MMM</span></h1><p>Ginebra · funciona sin internet</p><div class="barra"><i></i></div></div>
 <div class="toast" id="toast"></div>
 <div id="ticket"></div>
 <style id="estiloPagina"></style>
@@ -607,12 +651,13 @@ function verVista(v){
   tabs.forEach(x=>{const el=$('v-'+x);el.classList.toggle('oculto',x!==v);if(x===v){el.classList.remove('entra');void el.offsetWidth;el.classList.add('entra')}});
   $('fab').classList.toggle('oculto',v!=='vender');
   if(v==='vender')pintarVender();if(v==='fiados')pintarFiados();if(v==='cierre')pintarCierre();if(v==='ajustes')pintarAjustes();
+  escalonar($('v-'+v));
   window.scrollTo(0,0);
 }
 function cabecera(){$('hNombre').textContent=db.cfg.nombre;$('hFecha').textContent=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}
 
 /* ---------- Vender ---------- */
-let carrito={},extras=[],carritoA={};
+let carrito={},extras=[],carritoA={},tocado=null,nFabPrev=0,nVentasPrev=null;
 /* Acompañamientos del día: duran hasta que cambia el día */
 function acompHoy(){if(db.acomp.fecha!==hoy()){db.acomp={fecha:hoy(),lista:[]};carritoA={};guardar()}return db.acomp.lista}
 /* Acompañamientos: se pueden cerrar en «Vender»; cerrados, solo se agregan desde «Ajustes» */
@@ -636,7 +681,7 @@ function pintarVender(){
     const [menos,mas]=r.querySelectorAll('button');
     menos.onclick=()=>{x.cant--;if(x.cant<=0)extras.splice(k,1);pintarVender();if(!totalCarrito())cerrarCarrito()};
     mas.onclick=()=>{x.cant++;pintarVender()};le.append(r)});
-  $('totalVenta').textContent=dinero(totalCarrito());pintarCarrito();
+  {const tv=$('totalVenta'),t=dinero(totalCarrito());if(tv.textContent&&tv.textContent!==t){tv.textContent=t;reanimar(tv,'latir')}else tv.textContent=t}pintarCarrito();
   const nombres=[...new Set(db.ventas.map(v=>v.cliente).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   $('nombres').innerHTML=nombres.map(n=>`<option value="${esc(n)}">`).join('');
   pintarVentasHoy();
@@ -649,11 +694,11 @@ const FONDOS=['#f6d9b8,#e9a86a','#efe2c8,#d99a5b','#d9eccb,#6f9a57','#fbefc0,#e9
 function emojiDe(n){n=n.toLowerCase();const M=[[/pollo|broaster|alita|gallina/,'🍗'],[/chuleta|carne|\bres\b|bistec|lomo|cerdo|chancho/,'🥩'],[/juane|tamal|humita/,'🍃'],[/arroz|chaufa/,'🍚'],[/sopa|caldo|sancocho|crema/,'🍲'],[/pescado|ceviche|marisco|camar/,'🐟'],[/chifle|platan|maduro|tostón|toston/,'🍌'],[/papa|frita|yuca/,'🍟'],[/chicha|jugo|bebida|gaseosa|refresco|agua|limonada|café|cafe|té/,'🥤'],[/postre|torta|pastel|dulce|flan|gelatina|arroz con leche/,'🍰'],[/pan|empanada|sándwich|sandwich/,'🥪'],[/ensalada/,'🥗'],[/pasta|tallar|espagu|lasaña/,'🍝']];
   for(const [r,e] of M)if(r.test(n))return e;return '🍽'}
 function tarjeta(m,i,cesta,esAcomp){
-  const n=cesta[m.id]||0,b=document.createElement('div');b.className='prod'+(n?' sel':'');b.setAttribute('role','button');b.tabIndex=0;
+  const n=cesta[m.id]||0,b=document.createElement('div'),clave=m.id+(esAcomp?'a':'m');b.className='prod'+(n?' sel':'')+(tocado===clave?' toco':'');if(tocado===clave)tocado=null;b.setAttribute('role','button');b.tabIndex=0;
   b.setAttribute('aria-label','Añadir '+m.nombre);
   b.innerHTML=`<div class="badge">${n||''}</div><button class="menos" aria-label="Quitar uno">−</button>${esAcomp?'<button class="lapiz" aria-label="Corregir">✏️</button>':''}
     <div class="foto" style="background:linear-gradient(135deg,${FONDOS[i%FONDOS.length]})">${emojiDe(m.nombre)}</div><div class="n">${esc(m.nombre)}</div><div class="pr">${dinero(m.precio)}</div>`;
-  b.onclick=e=>{if(e.target.closest('.menos,.lapiz'))return;cesta[m.id]=(cesta[m.id]||0)+1;pintarVender()};
+  b.onclick=e=>{if(e.target.closest('.menos,.lapiz'))return;cesta[m.id]=(cesta[m.id]||0)+1;tocado=clave;pintarVender()};
   b.querySelector('.menos').onclick=()=>{cesta[m.id]=Math.max(0,(cesta[m.id]||0)-1);pintarVender()};
   if(esAcomp)b.querySelector('.lapiz').onclick=()=>editarAcomp(m);
   return b;
@@ -668,7 +713,7 @@ function pintarCarrito(){
     const [menos,mas]=r.querySelectorAll('button');
     menos.onclick=()=>{k[m.id]--;pintarVender();if(!totalCarrito())cerrarCarrito()};mas.onclick=()=>{k[m.id]++;pintarVender()};c.append(r)});
   const n=filas.reduce((s,[m,k])=>s+k[m.id],0)+extras.reduce((s,x)=>s+x.cant,0);
-  $('fabNum').textContent=n||'';$('fab').classList.toggle('activo',n>0);
+  $('fabNum').textContent=n||'';$('fab').classList.toggle('activo',n>0);if(n>nFabPrev)reanimar($('fab'),'rebota');nFabPrev=n;
 }
 function abrirCarrito(){if(!totalCarrito())return aviso('Toca un menú para añadirlo');pintarVender();$('mCarrito').classList.add('ver')}
 function cerrarCarrito(){$('mCarrito').classList.remove('ver')}
@@ -676,7 +721,24 @@ $('fab').onclick=abrirCarrito;$('btnSeguir').onclick=cerrarCarrito;
 $('mCarrito').onclick=e=>{if(e.target.id==='mCarrito')cerrarCarrito()};
 $('btnVaciar').onclick=()=>{carrito={};carritoA={};extras=[];cerrarCarrito();pintarVender();aviso('Carrito vacío')};
 /* ✓ grande al cobrar */
-function exito(){const e=$('exito');e.classList.add('ver');setTimeout(()=>e.classList.remove('ver'),700)}
+function exito(){const e=$('exito');e.classList.add('ver');setTimeout(()=>e.classList.remove('ver'),700);confeti()}
+/* Ayudas de animación */
+function reanimar(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+function escalonar(root){if(!root)return;root.querySelectorAll('.prod,.fila').forEach((el,i)=>{el.style.animation='sube 320ms '+Math.min(i,8)*35+'ms var(--ease-out) both'})}
+function confeti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate)return;
+  const C=['#fbbf24','#a78bfa','#7c3aed','#2dd4bf','#f472b6'];
+  for(let i=0;i<12;i++){
+    const p=document.createElement('span'),a=Math.PI*2*i/12+Math.random()*.4,d=90+Math.random()*60;
+    p.style.cssText='position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:'+(i%2?'50%':'3px')+';background:'+C[i%C.length]+';z-index:55;pointer-events:none';
+    document.body.append(p);
+    p.animate([
+      {transform:'translate(0,0) scale(.4) rotate(0deg)',opacity:1},
+      {transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1) rotate(${Math.round((Math.random()-.5)*360)}deg)`,opacity:1,offset:.7},
+      {transform:`translate(${Math.cos(a)*d*1.15}px,${Math.sin(a)*d*1.15+20}px) scale(.8) rotate(${Math.round((Math.random()-.5)*540)}deg)`,opacity:0}
+    ],{duration:650,easing:'cubic-bezier(0.23,1,0.32,1)'}).onfinish=()=>p.remove();
+  }
+}
 function totalCarrito(){return db.menus.reduce((s,m)=>s+(carrito[m.id]||0)*m.precio,0)+acompHoy().reduce((s,a)=>s+(carritoA[a.id]||0)*a.precio,0)+extras.reduce((s,x)=>s+x.cant*x.precio,0)}
 /* Agregar o corregir un acompañamiento del día */
 function editarAcomp(a){
@@ -920,7 +982,7 @@ function despuesDeCobrar(doc,msg){
 function pintarVentasHoy(){
   const vs=db.ventas.filter(v=>v.fecha===hoy()).sort((a,b)=>b.ts-a.ts);
   $('cuentaHoy').textContent=vs.length?'('+vs.length+')':'';
-  const c=$('ventasHoy');c.innerHTML='';
+  const c=$('ventasHoy');c.innerHTML='';const hayNueva=nVentasPrev!==null&&vs.length>nVentasPrev;nVentasPrev=vs.length;
   if(!vs.length){c.innerHTML='<div class="vacio">Todavía no hay ventas hoy.</div>';return}
   vs.forEach(v=>{
     const estado=v.metodo==='fiado'?(v.pagado?'fiado → pagado':'fiado'):v.metodo+(v.parcial?' (parte)':'');
@@ -931,6 +993,7 @@ function pintarVentasHoy(){
       ...(v.metodo==='fiado'&&!v.pagado?[{t:'💰 Ya pagó lo que debe',c:'efec',f:()=>cobrar(db.ventas.filter(x=>x.cliente===v.cliente&&x.metodo==='fiado'&&!x.pagado),v.cliente)}]:[]),
       {t:'🧾 Imprimir boleta',c:'tarj',f:()=>imprimirBoleta(docVenta(v))},
       {t:'🗑 Borrar esta venta (error)',c:'rojo',f:()=>{db.ventas=db.ventas.filter(x=>x.id!==v.id);db.vueltos=db.vueltos.filter(x=>x.ventaId!==v.id);guardar();pintarVender();aviso('Venta borrada')}}]);
+    if(hayNueva&&c.children.length===0)f.classList.add('nueva');
     c.append(f);
   });
 }
@@ -1475,10 +1538,19 @@ function aplicarTema(t){
   b.setAttribute('aria-label',t==='oscuro'?'Cambiar a modo blanco':'Cambiar a modo oscuro');
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='oscuro'?'#141836':'#f4f1fa';
 }
-$('btnTema').onclick=()=>aplicarTema(document.documentElement.dataset.tema==='oscuro'?'blanco':'oscuro');
+$('btnTema').onclick=()=>{
+  const t=document.documentElement.dataset.tema==='oscuro'?'blanco':'oscuro',b=$('btnTema');
+  const listo=()=>{aplicarTema(t);reanimar(b,'gira')};
+  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){listo();return}
+  const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(listo).ready.then(()=>document.documentElement.animate(
+    {clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},
+    {duration:550,easing:'cubic-bezier(0.23,1,0.32,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+};
 aplicarTema(document.documentElement.dataset.tema==='blanco'?'blanco':'oscuro');
 pintarVender();
 setTimeout(()=>{$('splash').classList.add('fuera');setTimeout(()=>$('splash').remove(),500)},1100);
+setTimeout(()=>{const sv=$('v-vender');reanimar(sv,'entra');escalonar(sv)},1000);
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
