@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f1fa">
+<meta name="theme-color" content="#141836">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,10 +13,11 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <script src="instalar.js" defer></script>
 <title>Caja MMM Ginebra</title>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('caja-mmm-tema')||'oscuro'}catch(e){document.documentElement.dataset.tema='oscuro'}</script>
 <style>
 :root{--azul:#6d28d9;--azul2:#7c3aed;--fondo:#f4f1fa;--card:#fff;--txt:#1c1430;--gris:#857e99;--linea:#e7e2f1;
 --efec:#f5b301;--tarj:#6d28d9;--fiado:#ea7a12;--rojo:#dc2647;
---amarillo:#fbbf24;--amarilloSuave:#fff6d6;--moradoSuave:#efe8fd;
+--amarillo:#fbbf24;--amarilloSuave:#fff6d6;--moradoSuave:#efe8fd;--azulTxt:#6d28d9;--hdr:#fff;
 /* Curvas de la skill "animate" (Emil Kowalski) */
 --ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -28,8 +29,11 @@ button{border:0;border-radius:14px;cursor:pointer;font-weight:700;transition:tra
 button:active{transform:scale(.97)}
 input,select{width:100%;padding:12px 14px;border:1.5px solid var(--linea);border-radius:14px;background:#fff;color:var(--txt);font-size:17px;transition:border-color 200ms ease,box-shadow 200ms ease}
 input:focus,select:focus{outline:0;border-color:#b9a3f0;box-shadow:0 0 0 4px rgba(109,40,217,.1)}
-header{padding:calc(16px + env(safe-area-inset-top)) 16px 4px;text-align:center}
+header{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:6px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:var(--hdr);border-radius:0 0 28px 28px;box-shadow:0 6px 20px rgba(60,20,120,.08)}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#2dd4bf,#4f8cff,#8b5cf6)}
+header .hizq{flex:1;min-width:0}
 header h1{font-size:24px;margin:0;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+#btnTema{flex:none;width:46px;height:46px;border-radius:50%;padding:0;font-size:22px;display:grid;place-items:center;background:var(--moradoSuave);border:1px solid var(--linea)}
 header h1:before{content:"⛪ "}
 header small{color:var(--gris);font-size:13px;font-weight:600}
 header .hcaja{display:none}
@@ -167,7 +171,7 @@ input.con-teclado:focus{border-color:var(--tarj);box-shadow:0 0 0 3px #e4d9fb}
 }
 @media print{
   @page{margin:6mm}
-  body{background:#fff}
+  html,body{background:#fff!important}
   header,nav,main,.toast,.modal{display:none!important}
   #ticket{display:block;font:12px/1.35 "Courier New",monospace;color:#000;width:100%}
   #ticket.p80{width:72mm}#ticket.p58{width:48mm;font-size:11px}
@@ -214,10 +218,49 @@ input.con-teclado:focus{border-color:var(--tarj);box-shadow:0 0 0 3px #e4d9fb}
 .turnoLinea{display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;margin:-4px 0 12px;padding:12px 14px;border-radius:16px;background:var(--amarillo);border:2px solid #f59e0b;box-shadow:0 6px 16px rgba(245,158,11,.25);color:var(--txt);font-size:15px;text-align:center}
 .turnoLinea b{color:var(--txt);font-weight:700}
 @media (max-width:480px){.turno{grid-template-columns:1fr}.turno>div+div label{margin-top:4px}}
+/* Modo oscuro (por defecto) · el botón ☀️/🌙 de la cabecera cambia a blanco */
+html[data-tema=oscuro]{color-scheme:dark;--fondo:#141836;--card:#202549;--txt:#fff;--gris:#aeb4dc;--linea:#343a66;--moradoSuave:#2a3060;--amarilloSuave:#3a3050;--azulTxt:#b9a7ff;--hdr:#151a3b}
+html[data-tema=oscuro] body{background:radial-gradient(120% 420px at 50% 0%,#2b1b57 0%,var(--fondo) 100%) no-repeat,var(--fondo)}
+html[data-tema=oscuro] header{box-shadow:0 6px 20px rgba(0,0,0,.3)}
+html[data-tema=oscuro] #btnTema{background:#232848;border-color:#353b63}
+html[data-tema=oscuro] input,html[data-tema=oscuro] select{background:#202549;color:#fff}
+html[data-tema=oscuro] input:focus,html[data-tema=oscuro] select:focus{border-color:#8b6cf0;box-shadow:0 0 0 4px rgba(139,108,240,.25)}
+html[data-tema=oscuro] nav{background:rgba(34,38,75,.92);border-color:#3a3f6a;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+html[data-tema=oscuro] nav .pill{background:linear-gradient(135deg,#7c5cf0,#6a3fe0);border-color:#8b6cf0}
+html[data-tema=oscuro] nav button{color:#b9bfe6}
+html[data-tema=oscuro] nav button.on{color:#fff}
+html[data-tema=oscuro] .card{box-shadow:none}
+html[data-tema=oscuro] .prod{background:#202549;box-shadow:none}
+html[data-tema=oscuro] .prod .menos,html[data-tema=oscuro] .prod .lapiz{background:rgba(32,37,73,.95);color:#fff}
+html[data-tema=oscuro] .prod .pr,html[data-tema=oscuro] .menu .p,html[data-tema=oscuro] .totalGrande b{color:var(--azulTxt)}
+html[data-tema=oscuro] .prod .badge,html[data-tema=oscuro] .efec,html[data-tema=oscuro] .mixto,html[data-tema=oscuro] .turnoLinea,html[data-tema=oscuro] .turnoLinea b{color:#1c1430!important}
+html[data-tema=oscuro] .sec,html[data-tema=oscuro] .qty button:first-child,html[data-tema=oscuro] .cerrarSec,html[data-tema=oscuro] .trato button,html[data-tema=oscuro] .teclado .tk-borrar{color:#d9ceff}
+html[data-tema=oscuro] .agregar{border-color:#4a5088}
+html[data-tema=oscuro] .fab:not(.activo){background:#3a3f6a}
+html[data-tema=oscuro] .fab .num{border-color:#141836}
+html[data-tema=oscuro] .caja{background:#1b1f40}
+html[data-tema=oscuro] .rojo{background:#3b1f3a;color:#ff8aa1}
+html[data-tema=oscuro] .billetes button{background:#2a3060;color:#fff}
+html[data-tema=oscuro] .billetes button.on{background:var(--azul)}
+html[data-tema=oscuro] .vueltoBox{border-color:#6b5a3a}
+html[data-tema=oscuro] .vueltoBox small,html[data-tema=oscuro] .vueltoBox b,html[data-tema=oscuro] .vueltoTit{color:#f4c75f}
+html[data-tema=oscuro] .vueltoBox.falta{background:#3b1f3a;border-color:#a8455f}
+html[data-tema=oscuro] .vueltoBox.falta b,html[data-tema=oscuro] .vueltoBox.falta small{color:#ff8aa1}
+html[data-tema=oscuro] .logoPrev{background:#1b1f40}
+html[data-tema=oscuro] .teclado button{background:#202549;color:#fff}
+html[data-tema=oscuro] .teclado button:active{background:#2a3060}
+html[data-tema=oscuro] input.con-teclado:focus{border-color:#8b6cf0;box-shadow:0 0 0 3px rgba(139,108,240,.3)}
+html[data-tema=oscuro] .qrPago{color:#1c1430}
+html[data-tema=oscuro] .modal{background:rgba(8,6,28,.6)}
+html[data-tema=oscuro] .modal .hoja{background:#1b1f40;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+html[data-tema=oscuro] .modal .hoja:before{background:#3a3f6a}
+html[data-tema=oscuro] .debo,html[data-tema=oscuro] .btnDebo,html[data-tema=oscuro] .avisoDebo,html[data-tema=oscuro] [style*="background:#fff3ea"]{background:#2b2440!important;border-color:#6b5a3a}
+html[data-tema=oscuro] .debo b.m,html[data-tema=oscuro] .debo small.m,html[data-tema=oscuro] .btnDebo,html[data-tema=oscuro] [style*="color:#b45309"]{color:#f4b43a!important}
+html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
 </style>
 </head>
 <body>
-<header><h1 id="hNombre">MMM Ginebra</h1><small id="hFecha"></small></header>
+<header><div class="hizq"><h1 id="hNombre">MMM Ginebra</h1><small id="hFecha"></small></div><button type="button" id="btnTema" aria-label="Cambiar a modo blanco">☀️</button></header>
 
 <main>
 <!-- VENDER -->
@@ -362,7 +405,7 @@ input.con-teclado:focus{border-color:var(--tarj);box-shadow:0 0 0 3px #e4d9fb}
     <p class="det" style="margin-top:0">Para empezar una caja nueva (otro grupo, otro menú) o borrar lo que hiciste probando la app.</p>
     <button class="rojo btnReiniciar" style="width:100%;padding:15px">🔄 Reiniciar caja</button>
   </div>
-  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.6 · funciona sin internet</p>
+  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.7 · funciona sin internet</p>
 </section>
 </main>
 
@@ -1424,6 +1467,16 @@ function reiniciarCaja(){
 document.querySelectorAll('.btnReiniciar').forEach(b=>b.onclick=reiniciarCaja);
 
 /* ---------- Inicio ---------- */
+/* Tema oscuro / blanco: se guarda aparte, no toca las ventas */
+function aplicarTema(t){
+  document.documentElement.dataset.tema=t;
+  try{localStorage.setItem('caja-mmm-tema',t)}catch(e){}
+  const b=$('btnTema');b.textContent=t==='oscuro'?'☀️':'🌙';
+  b.setAttribute('aria-label',t==='oscuro'?'Cambiar a modo blanco':'Cambiar a modo oscuro');
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='oscuro'?'#141836':'#f4f1fa';
+}
+$('btnTema').onclick=()=>aplicarTema(document.documentElement.dataset.tema==='oscuro'?'blanco':'oscuro');
+aplicarTema(document.documentElement.dataset.tema==='blanco'?'blanco':'oscuro');
 pintarVender();
 setTimeout(()=>{$('splash').classList.add('fuera');setTimeout(()=>$('splash').remove(),500)},1100);
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
