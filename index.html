@@ -418,8 +418,14 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
     <label for="cfgMoneda">Moneda</label><input id="cfgMoneda">
   </div>
   <div class="card">
+    <h2>💳 Nombre del pago</h2>
+    <p class="det" style="margin-top:0">Cómo se llama el segundo botón de pago en toda la app, la boleta y el cierre.</p>
+    <label for="cfgNomTarj">El botón dice</label>
+    <select id="cfgNomTarj"><option value="Tarjeta">💳 Tarjeta</option><option value="Twint">📱 Twint</option></select>
+  </div>
+  <div class="card">
     <h2>📱 QR de la iglesia para pagos</h2>
-    <p class="det" style="margin-top:0">QR fijo de la iglesia (TWINT). Viene dentro de la app: sale igual en todos los teléfonos y no se puede cambiar. Al cobrar con «Tarjeta» se muestra en grande para que la persona lo escanee.</p>
+    <p class="det" style="margin-top:0">QR fijo de la iglesia (TWINT). Viene dentro de la app: sale igual en todos los teléfonos y no se puede cambiar. Al cobrar con «<span class="nT">Tarjeta</span>» se muestra en grande para que la persona lo escanee.</p>
     <div class="row" style="align-items:center"><div id="qrPrev" class="logoPrev"></div></div>
   </div>
   <div class="card">
@@ -451,7 +457,7 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
     <p class="det" style="margin-top:0">Para empezar una caja nueva (otro grupo, otro menú) o borrar lo que hiciste probando la app.</p>
     <button class="rojo btnReiniciar" style="width:100%;padding:15px">🔄 Reiniciar caja</button>
   </div>
-  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.9 · funciona sin internet</p>
+  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.10 · funciona sin internet</p>
 </section>
 </main>
 
@@ -484,16 +490,16 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
 <div class="modal" id="mQR"><div class="hoja">
   <h3 id="qrTit">📱 Pago con QR / tarjeta</h3><p id="qrNombre"></p>
   <div class="qrPago"><img id="qrImg" alt="Código QR de la iglesia"><small class="det">A pagar</small><b id="qrMonto"></b></div>
-  <p class="det" style="text-align:center">Que la persona escanee el QR o pague con tarjeta. Confirma cuando llegue el pago.</p>
+  <p class="det" style="text-align:center">Que la persona escanee el QR o pague con <span class="nTl">tarjeta</span>. Confirma cuando llegue el pago.</p>
   <div class="botones"><button class="tarj" id="qrOk">✔ Pago recibido</button><button class="sec" id="qrNo">Cancelar</button></div>
 </div></div>
 <div class="modal" id="mMixto"><div class="hoja">
-  <h3>💵💳 Pago mixto</h3><p id="mxNombre"></p>
+  <h3>💵<span class="icT">💳</span> Pago mixto</h3><p id="mxNombre"></p>
   <div class="total" style="margin-top:0"><span>A pagar</span><span id="mxTotal"></span></div>
   <label for="mxEfec">¿Cuánto paga en EFECTIVO?</label>
   <input id="mxEfec" inputmode="decimal" placeholder="Ej.: 50" style="font-size:22px;font-weight:800">
   <div class="billetes" id="mxBilletes"></div>
-  <div class="vueltoBox" style="background:var(--moradoSuave);border-color:#d7c8f7"><small style="color:var(--tarj)">El resto con TARJETA</small><b id="mxTarj" style="color:var(--tarj)">—</b></div>
+  <div class="vueltoBox" style="background:var(--moradoSuave);border-color:#d7c8f7"><small style="color:var(--tarj)">El resto con <span class="nTu">TARJETA</span></small><b id="mxTarj" style="color:var(--tarj)">—</b></div>
   <div class="botones"><button class="mixto" id="mxOk">✔ Cobrar</button><button class="sec" id="mxNo">Cancelar</button></div>
 </div></div>
 <div class="modal" id="mParcial"><div class="hoja">
@@ -501,7 +507,7 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
   <div class="total" style="margin-top:0"><span>Total</span><span id="pcTotal"></span></div>
   <div class="row">
     <div><label for="pcEfec">💵 Efectivo ahora</label><input id="pcEfec" inputmode="decimal" placeholder="0" style="font-size:20px;font-weight:800"></div>
-    <div><label for="pcTarj">💳 Tarjeta ahora</label><input id="pcTarj" inputmode="decimal" placeholder="0" style="font-size:20px;font-weight:800"></div>
+    <div><label for="pcTarj"><span class="icT">💳</span> <span class="nT">Tarjeta</span> ahora</label><input id="pcTarj" inputmode="decimal" placeholder="0" style="font-size:20px;font-weight:800"></div>
   </div>
   <div class="vueltoBox" style="background:#fff3ea;border-color:var(--fiado);margin-top:12px"><small style="color:var(--fiado)">📝 Queda debiendo</small><b id="pcResto" style="color:var(--fiado)">—</b></div>
   <div class="botones"><button class="mixto" id="pcOk">✔ Guardar</button><button class="sec" id="pcNo">Cancelar</button></div>
@@ -541,8 +547,8 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
   <div class="totalGrande"><small>TOTAL</small><b id="totalVenta">0.00</b></div>
   <div class="pagos">
     <button class="efec" data-pago="efectivo">💵 Efectivo</button>
-    <button class="tarj" data-pago="tarjeta">💳 Tarjeta</button>
-    <button class="mixto" data-pago="mixto">💵💳 Mixto</button>
+    <button class="tarj" data-pago="tarjeta"><span class="icT">💳</span> <span class="nT">Tarjeta</span></button>
+    <button class="mixto" data-pago="mixto">💵<span class="icT">💳</span> Mixto</button>
     <button class="fiado" data-pago="fiado">📝 Fiado</button>
   </div>
   <div class="row" style="margin-top:8px"><button class="rojo" id="btnVaciar" style="padding:14px">🗑 Vaciar</button><button class="sec" id="btnSeguir" style="padding:14px">＋ Seguir añadiendo</button></div>
@@ -557,18 +563,29 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
 "use strict";
 const KEY='caja-mmm-ginebra-v1';
 const $=id=>document.getElementById(id);
-const METODO={efectivo:'Efectivo',tarjeta:'Tarjeta',mixto:'Mixto',fiado:'Fiado'};
+const METODO={efectivo:'Efectivo',get tarjeta(){return TJ()},mixto:'Mixto',fiado:'Fiado'};
+/* Nombre del pago que no es efectivo: «Tarjeta» o «Twint» (se elige en Ajustes) */
+function esTwint(){return (db&&db.cfg&&db.cfg.nomTarj)==='Twint'}
+function TJ(){return esTwint()?'Twint':'Tarjeta'}
+function tj(){return esTwint()?'Twint':'tarjeta'}
+function icTJ(){return esTwint()?'📱':'💳'}
+function aplicarTarj(){
+  document.querySelectorAll('.nT').forEach(e=>e.textContent=TJ());
+  document.querySelectorAll('.nTl').forEach(e=>e.textContent=tj());
+  document.querySelectorAll('.nTu').forEach(e=>e.textContent=TJ().toUpperCase());
+  document.querySelectorAll('.icT').forEach(e=>e.textContent=icTJ());
+}
 const COLOR={efectivo:'#d99a00',tarjeta:'var(--tarj)',mixto:'#9b6bf5',fiado:'var(--fiado)'};
 /* Cuánto entró en efectivo y en tarjeta */
 function partesDe(m,total,partes){if(m==='mixto'&&partes)return partes;return {efectivo:m==='efectivo'?total:0,tarjeta:m==='tarjeta'?total:0}}
 function partesVenta(v){return partesDe(v.metodo,v.total,v.partes)}
 function partesPago(v){return partesDe(v.pagoMetodo,v.total,v.pagoPartes)}
-function etiqueta(m,p){return m==='mixto'&&p?'Efectivo '+dinero(p.efectivo)+' + Tarjeta '+dinero(p.tarjeta):METODO[m]}
+function etiqueta(m,p){return m==='mixto'&&p?'Efectivo '+dinero(p.efectivo)+' + '+TJ()+' '+dinero(p.tarjeta):METODO[m]}
 
 /* ---------- Datos ---------- */
 let db;
 const CFG_DEF={nombre:'MMM Ginebra',moneda:'CHF',papel:'58',direccion:'',telefono:'',
-  mensaje:'¡Gracias y Dios le bendiga!',logo:'',boleta:'preguntar',impresion:'bluetooth',numSig:1,impresora:'',grupo:'',cajero:''};
+  mensaje:'¡Gracias y Dios le bendiga!',logo:'',boleta:'preguntar',impresion:'bluetooth',numSig:1,impresora:'',grupo:'',cajero:'',nomTarj:'Tarjeta'};
 const GRUPOS_DEF=['Grupo de dominicanos','Grupo de peruanos','Grupo de colombianos'];
 function normalizar(d){
   d.cfg={...CFG_DEF,...(d.cfg||{})};
@@ -656,7 +673,7 @@ function verVista(v){
   escalonar($('v-'+v));
   window.scrollTo(0,0);
 }
-function cabecera(){$('hNombre').textContent=db.cfg.nombre;$('hFecha').textContent=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}
+function cabecera(){$('hNombre').textContent=db.cfg.nombre;$('hFecha').textContent=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});aplicarTarj()}
 
 /* ---------- Vender ---------- */
 let carrito={},extras=[],carritoA={},tocado=null,nFabPrev=0,nVentasPrev=null;
@@ -816,7 +833,7 @@ async function vender(metodo){
   if(metodo==='fiado'){
     const elec=await new Promise(r=>preguntar('📝 Fiado de '+cliente,'Total '+dinero(total)+'. ¿Paga algo ahora?',[
       {t:'📝 No, todo fiado',c:'fiado',f:()=>r('todo')},
-      {t:'💵💳 Paga una parte ahora',c:'mixto',f:()=>r('parte')}],'Cancelar'));
+      {t:'💵'+icTJ()+' Paga una parte ahora',c:'mixto',f:()=>r('parte')}],'Cancelar'));
     // si cierra con Cancelar, la promesa no se resuelve: la venta no se registra
     if(elec==='parte'){const pp=await pedirParcial(total,cliente,'Paga una parte · el resto queda fiado');if(!pp)return;
       return venderParcial(items,total,cliente,pp)}
@@ -829,7 +846,7 @@ async function vender(metodo){
       if(metodo==='efectivo'){caja=await pedirEfectivo(total,cliente,partes.recibido);if(!caja)return}
       partes=null}}
   if(metodo==='tarjeta'&&!(await mostrarQR(total,cliente)))return;
-  if(metodo==='mixto'&&partes&&!(await mostrarQR(partes.tarjeta,cliente,'📱 Parte con QR / tarjeta')))return;
+  if(metodo==='mixto'&&partes&&!(await mostrarQR(partes.tarjeta,cliente,'📱 Parte con QR / '+tj())))return;
   const v={id:uid(),num:db.cfg.numSig++,ts:Date.now(),fecha:hoy(),cliente,items,total,metodo,grupo:db.cfg.grupo,cajero:db.cfg.cajero,
     pagado:metodo!=='fiado',pagoMetodo:metodo==='fiado'?null:metodo,pagoFecha:metodo==='fiado'?null:hoy(),pagoTs:metodo==='fiado'?null:Date.now()};
   if(caja){v.recibido=caja.recibido;v.vuelto=caja.vuelto;
@@ -906,7 +923,7 @@ const QR_IGLESIA='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0AQAAAADj
 /* Muestra el QR de la iglesia con el monto. Devuelve true si se confirmó el pago. */
 function mostrarQR(monto,nombre,titulo){
   return new Promise(res=>{
-    $('qrTit').textContent=titulo||'📱 Pago con QR / tarjeta';
+    $('qrTit').textContent=titulo||'📱 Pago con QR / '+tj();
     $('qrImg').src=QR_IGLESIA;$('qrMonto').textContent=dinero(monto);$('qrNombre').textContent=nombre?('Cliente: '+nombre):'';
     const fin=x=>{$('mQR').classList.remove('ver');$('qrOk').onclick=$('qrNo').onclick=null;res(x)};
     $('qrOk').onclick=()=>fin(true);$('qrNo').onclick=()=>fin(false);
@@ -947,8 +964,8 @@ function pedirMixto(total,nombre){
     const inp=$('mxEfec'),ok=$('mxOk');
     $('mxTotal').textContent=dinero(total);$('mxNombre').textContent=nombre?('Cliente: '+nombre):'';inp.value='';
     const calc=()=>{const e=aCent(inp.value),t=total-e,bien=e>0&&e<total,todoEfec=e>=total,hay=inp.value.trim()!=='';
-      $('mxTarj').textContent=bien?dinero(t):(todoEfec?'0.00 · todo en efectivo':(hay?'Todo con tarjeta':'—'));
-      ok.textContent=bien?'✔ Cobrar':(todoEfec?'✔ Cobrar todo en efectivo':(hay?'✔ Cobrar todo con tarjeta':'✔ Cobrar'));
+      $('mxTarj').textContent=bien?dinero(t):(todoEfec?'0.00 · todo en efectivo':(hay?'Todo con '+tj():'—'));
+      ok.textContent=bien?'✔ Cobrar':(todoEfec?'✔ Cobrar todo en efectivo':(hay?'✔ Cobrar todo con '+tj():'✔ Cobrar'));
       ok.disabled=!(bien||todoEfec||hay);return {efectivo:e,tarjeta:t,bien,todoEfec,hay}};
     const bs=$('mxBilletes');bs.innerHTML='';
     [10,20,50,100,200].filter(x=>x*100<total).forEach(x=>{const b=document.createElement('button');b.className='sec';b.textContent=x+' '+db.cfg.moneda;
@@ -1079,11 +1096,11 @@ function cobrar(vs,nombre,abono){
   if(abono){pedirParcial(tot,nombre,'Abonar una parte de la deuda').then(p=>{if(p)pagar(null,null,p)});return}
   preguntar(nombre+' paga '+dinero(tot),'¿Cómo pagó?',[
     {t:'💵 Efectivo',c:'efec',f:async()=>{const c=await pedirEfectivo(tot,nombre);if(c)pagar('efectivo',c)}},
-    {t:'💳 Tarjeta / QR',c:'tarj',f:async()=>{if(await mostrarQR(tot,nombre))pagar('tarjeta')}},
-    {t:'💵💳 Mixto (efectivo + tarjeta)',c:'mixto',f:async()=>{const p=await pedirMixto(tot,nombre);if(!p)return;
+    {t:icTJ()+' '+TJ()+' / QR',c:'tarj',f:async()=>{if(await mostrarQR(tot,nombre))pagar('tarjeta')}},
+    {t:'💵'+icTJ()+' Mixto (efectivo + '+tj()+')',c:'mixto',f:async()=>{const p=await pedirMixto(tot,nombre);if(!p)return;
       if(p.cambiar==='efectivo'){const c=await pedirEfectivo(tot,nombre,p.recibido);if(c)pagar('efectivo',c);return}
       if(p.cambiar==='tarjeta'){if(await mostrarQR(tot,nombre))pagar('tarjeta');return}
-      if(await mostrarQR(p.tarjeta,nombre,'📱 Parte con QR / tarjeta'))pagar('mixto',null,p)}}]);
+      if(await mostrarQR(p.tarjeta,nombre,'📱 Parte con QR / '+tj()))pagar('mixto',null,p)}}]);
 }
 
 /* ---------- Cierre ---------- */
@@ -1135,7 +1152,7 @@ function pintarCierre(){
   </div>
   <div class="card"><div class="resumen">
     <div class="caja"><small>💵 Efectivo en caja</small><b>${dinero(d.efec)}</b></div>
-    <div class="caja"><small>💳 Tarjeta</small><b>${dinero(d.tarj)}</b></div>
+    <div class="caja"><small>${icTJ()} ${TJ()}</small><b>${dinero(d.tarj)}</b></div>
     <div class="caja grande"><small>Total cobrado este día</small><b>${dinero(d.cobrado)}</b></div>
     <div class="caja"><small>📝 Sigue debiendo (de hoy)</small><b style="color:var(--fiado)">${dinero(d.sigueDia)}</b></div>
     <div class="caja"><small>Platos vendidos</small><b>${d.nPlatos}</b></div>
@@ -1161,11 +1178,11 @@ function pintarCierre(){
 function textoCierre(d){
   const L=[],lin='--------------------------------';
   L.push(db.cfg.nombre.toUpperCase(),'CIERRE DE CAJA '+fechaBonita(d.f),'Grupo: '+d.grupoTxt,'Responsable de caja: '+d.cajeroTxt,lin);
-  L.push('Efectivo:        '+dinero(d.efec),'Tarjeta:         '+dinero(d.tarj),'TOTAL COBRADO:   '+dinero(d.cobrado),'Sigue debiendo:  '+dinero(d.sigueDia),lin);
+  L.push('Efectivo:        '+dinero(d.efec),(TJ()+':').padEnd(17)+dinero(d.tarj),'TOTAL COBRADO:   '+dinero(d.cobrado),'Sigue debiendo:  '+dinero(d.sigueDia),lin);
   if(d.hayVueltos){L.push('VUELTO QUE LA CAJA DEBE:','+ No entregado hoy: '+dinero(d.vDebeDia),'- Devuelto hoy:     '+dinero(d.vDevDia),'EFECTIVO EN CAJA:  '+dinero(d.fisico));
     d.vNuevos.forEach(x=>L.push('- Le debemos a '+x.cliente+': '+dinero(x.monto)+(x.devuelto?' (ya devuelto)':'')));
     L.push('Total pendiente de devolver: '+dinero(d.vPendTotal),lin)}
-  if(d.porGrupo){L.push('POR GRUPO:');Object.entries(d.porGrupo).forEach(([g,x])=>L.push('- '+nomGrupo(g)+': '+dinero(x.efec+x.tarj)+' (efectivo '+dinero(x.efec)+', tarjeta '+dinero(x.tarj)+')'));L.push(lin)}
+  if(d.porGrupo){L.push('POR GRUPO:');Object.entries(d.porGrupo).forEach(([g,x])=>L.push('- '+nomGrupo(g)+': '+dinero(x.efec+x.tarj)+' (efectivo '+dinero(x.efec)+', '+tj()+' '+dinero(x.tarj)+')'));L.push(lin)}
   L.push('PAGARON:');d.pagadasDia.forEach(v=>L.push('- '+(v.cliente||'Sin nombre')+' · '+etiqueta(v.metodo,v.partes)+' · '+dinero(v.total)));if(!d.pagadasDia.length)L.push('  Ninguno');
   if(d.cobrosFiado.length){L.push('','FIADOS COBRADOS:');d.cobrosFiado.forEach(v=>L.push('- '+v.cliente+' · '+etiqueta(v.pagoMetodo,v.pagoPartes)+' · '+dinero(v.total)+' (del '+fechaBonita(v.fecha)+')'))}
   L.push('','APUNTADOS COMO FIADO HOY:');d.fiadosDia.forEach(v=>L.push('- '+v.cliente+' · '+dinero(v.total)+(v.pagado?' (ya pagó)':'')));if(!d.fiadosDia.length)L.push('  Ninguno');
@@ -1178,7 +1195,7 @@ function ticketHTML(d){
   return `<h1>${esc(db.cfg.nombre)}</h1><div class="c">CIERRE DE CAJA · ${fechaBonita(d.f)}</div><div class="c">Impreso ${fechaBonita(hoy())} ${hora(Date.now())}</div>
   <div style="margin-top:4px">Grupo: <b>${esc(d.grupoTxt)}</b></div><div>Responsable: <b>${esc(d.cajeroTxt)}</b></div>
   <h2>RESUMEN</h2><table>
-  <tr><td>Efectivo</td><td class="r">${dinero(d.efec)}</td></tr><tr><td>Tarjeta</td><td class="r">${dinero(d.tarj)}</td></tr>
+  <tr><td>Efectivo</td><td class="r">${dinero(d.efec)}</td></tr><tr><td>${TJ()}</td><td class="r">${dinero(d.tarj)}</td></tr>
   <tr class="tot"><td>TOTAL COBRADO</td><td class="r">${dinero(d.cobrado)}</td></tr>
   <tr><td>Sigue debiendo (de hoy)</td><td class="r">${dinero(d.sigueDia)}</td></tr>
   ${Object.entries(d.platos).map(([n,q])=>`<tr><td>${esc(n)}</td><td class="r">${q}</td></tr>`).join('')}</table>
@@ -1215,7 +1232,7 @@ function cierreA4(d){
   </div>
   <div class="cajas">
     <div><small>💵 Efectivo</small><b>${dinero(d.efec)}</b></div>
-    <div><small>💳 Tarjeta</small><b>${dinero(d.tarj)}</b></div>
+    <div><small>${icTJ()} ${TJ()}</small><b>${dinero(d.tarj)}</b></div>
     <div class="t"><small>Total cobrado</small><b>${dinero(d.cobrado)}</b></div>
     <div><small>Sigue debiendo (de hoy)</small><b>${dinero(d.sigueDia)}</b></div>
     <div><small>Ventas del día</small><b>${d.ventasDia.length}</b></div>
@@ -1230,8 +1247,8 @@ function cierreA4(d){
   <div class="dos">
     <div><h2>Platos vendidos</h2>${tabla(['Menú','Cantidad·r'],Object.entries(d.platos),([n,q])=>`<tr>${td(esc(n))}${td(q,1)}</tr>`)}</div>
     <div><h2>${d.porGrupo?'Por grupo':'Forma de pago'}</h2>${d.porGrupo
-      ?tabla(['Grupo','Efectivo·r','Tarjeta·r','Total·r'],Object.entries(d.porGrupo),([g,x])=>`<tr>${td(esc(nomGrupo(g)))}${td(dinero(x.efec),1)}${td(dinero(x.tarj),1)}${td('<b>'+dinero(x.efec+x.tarj)+'</b>',1)}</tr>`)
-      :tabla(['Forma','Importe·r'],[['Efectivo',d.efec],['Tarjeta',d.tarj]],([n,m])=>`<tr>${td(n)}${td(dinero(m),1)}</tr>`,`<tr class="tot"><td>Total cobrado</td>${td(dinero(d.cobrado),1)}</tr>`)}</div>
+      ?tabla(['Grupo','Efectivo·r',TJ()+'·r','Total·r'],Object.entries(d.porGrupo),([g,x])=>`<tr>${td(esc(nomGrupo(g)))}${td(dinero(x.efec),1)}${td(dinero(x.tarj),1)}${td('<b>'+dinero(x.efec+x.tarj)+'</b>',1)}</tr>`)
+      :tabla(['Forma','Importe·r'],[['Efectivo',d.efec],[TJ(),d.tarj]],([n,m])=>`<tr>${td(n)}${td(dinero(m),1)}</tr>`,`<tr class="tot"><td>Total cobrado</td>${td(dinero(d.cobrado),1)}</tr>`)}</div>
   </div>
   <h2>Pagaron (${d.pagadasDia.length})</h2>
   ${tabla(['Hora','Nombre',...(todos?['Grupo']:[]),'Detalle','Pago','Atendió','Importe·r'],d.pagadasDia,
@@ -1289,7 +1306,7 @@ function boletaHTML(doc){
   <table style="margin-top:4px;border-top:1px dashed #000">${doc.lineas.map(l=>`<tr><td>${l.cant>1||doc.titulo.startsWith('BOLETA')?l.cant+'× ':''}${esc(l.nombre)}</td><td class="r">${dinero(l.precio*l.cant)}</td></tr>`).join('')}
   <tr class="tot"><td style="font-size:14px">TOTAL</td><td class="r" style="font-size:14px">${dinero(doc.total)}</td></tr>
   <tr><td>Pago</td><td class="r">${doc.pendiente?'PENDIENTE (fiado)':METODO[doc.metodo]}</td></tr>
-  ${doc.metodo==='mixto'&&doc.partes?`<tr><td>· Efectivo</td><td class="r">${dinero(doc.partes.efectivo)}</td></tr><tr><td>· Tarjeta</td><td class="r">${dinero(doc.partes.tarjeta)}</td></tr>`:''}
+  ${doc.metodo==='mixto'&&doc.partes?`<tr><td>· Efectivo</td><td class="r">${dinero(doc.partes.efectivo)}</td></tr><tr><td>· ${TJ()}</td><td class="r">${dinero(doc.partes.tarjeta)}</td></tr>`:''}
   ${doc.pagadoAhora?`<tr><td>Pagado ahora</td><td class="r">${dinero(doc.pagadoAhora)}</td></tr>`:''}
   ${doc.debe>0?`<tr class="tot"><td>QUEDA DEBIENDO</td><td class="r">${dinero(doc.debe)}</td></tr>`:''}
   ${doc.recibido?`<tr><td>Recibido</td><td class="r">${dinero(doc.recibido)}</td></tr><tr><td>Vuelto</td><td class="r">${dinero(doc.vuelto)}</td></tr>`:''}
@@ -1350,7 +1367,7 @@ async function escposBoleta(doc,papel){
     const ls=envolver(t,n-m.length-1);ls.forEach((x,i)=>e.ln(i===ls.length-1?lr(x,m,n):x))});
   e.linea(n).negrita(1).doble(1).ln(lr('TOTAL',dinero(doc.total),Math.floor(n/2))).doble(0).negrita(0);
   e.ln(lr('Pago',doc.pendiente?'PENDIENTE (fiado)':METODO[doc.metodo],n));
-  if(doc.metodo==='mixto'&&doc.partes)e.ln(lr('  Efectivo',dinero(doc.partes.efectivo),n)).ln(lr('  Tarjeta',dinero(doc.partes.tarjeta),n));
+  if(doc.metodo==='mixto'&&doc.partes)e.ln(lr('  Efectivo',dinero(doc.partes.efectivo),n)).ln(lr('  '+TJ(),dinero(doc.partes.tarjeta),n));
   if(doc.pagadoAhora)e.ln(lr('Pagado ahora',dinero(doc.pagadoAhora),n));
   if(doc.debe>0)e.negrita(1).ln(lr('QUEDA DEBIENDO',dinero(doc.debe),n)).negrita(0);
   if(doc.recibido){e.ln(lr('Recibido',dinero(doc.recibido),n)).negrita(1).ln(lr('Vuelto',dinero(doc.vuelto),n)).negrita(0)}
@@ -1363,7 +1380,7 @@ async function escposCierre(d,papel){
   const n=COLS[papel]||32,e=cabeceraEsc(new Esc(),n,await prepararLogo(papel));
   e.ln().negrita(1).ln('CIERRE DE CAJA').ln(fechaBonita(d.f)).negrita(0).izq().linea(n);
   envolver('Grupo: '+d.grupoTxt,n).forEach(l=>e.ln(l));envolver('Responsable: '+d.cajeroTxt,n).forEach(l=>e.ln(l));e.linea(n);
-  e.ln(lr('Efectivo',dinero(d.efec),n)).ln(lr('Tarjeta',dinero(d.tarj),n));
+  e.ln(lr('Efectivo',dinero(d.efec),n)).ln(lr(TJ(),dinero(d.tarj),n));
   e.negrita(1).ln(lr('TOTAL COBRADO',dinero(d.cobrado),n)).negrita(0).ln(lr('Sigue debiendo (hoy)',dinero(d.sigueDia),n));
   Object.entries(d.platos).forEach(([p,q])=>e.ln(lr(p,String(q),n)));
   if(d.hayVueltos){e.linea(n).negrita(1).ln('VUELTO QUE DEBEMOS').negrita(0).ln(lr('+ No entregado hoy',dinero(d.vDebeDia),n)).ln(lr('- Devuelto hoy',dinero(d.vDevDia),n))
@@ -1428,6 +1445,7 @@ $('btnCompartir').onclick=async()=>{
 function pintarAjustes(){
   ['nombre','moneda','papel','direccion','telefono','mensaje','boleta','impresion'].forEach(k=>$('cfg'+k[0].toUpperCase()+k.slice(1)).value=db.cfg[k]);
   $('logoPrev').innerHTML=db.cfg.logo?`<img src="${db.cfg.logo}" alt="Logo">`:'Sin logo';
+  $('cfgNomTarj').value=TJ();aplicarTarj();
   $('qrPrev').innerHTML=`<img src="${QR_IGLESIA}" alt="QR de la iglesia">`;
   pintarEstadoBT();
   const eg=$('editGrupos');eg.innerHTML='';
@@ -1463,6 +1481,7 @@ function pintarAjustes(){
 $('btnAddGrupo').onclick=()=>{db.grupos.push('Nuevo grupo');guardar();pintarAjustes();const ins=$('editGrupos').querySelectorAll('input');const u=ins[ins.length-1];u.focus();u.select()};
 $('btnAddMenu').onclick=()=>{db.menus.push({id:uid(),nombre:'Nuevo menú',precio:1000});guardar();pintarAjustes()};
 $('cfgNombre').onchange=e=>{db.cfg.nombre=e.target.value.trim()||'MMM Ginebra';guardar();cabecera()};
+$('cfgNomTarj').onchange=e=>{db.cfg.nomTarj=e.target.value==='Twint'?'Twint':'Tarjeta';guardar();aplicarTarj();aviso('Ahora el pago dice «'+TJ()+'»')};
 $('cfgMoneda').onchange=e=>{db.cfg.moneda=e.target.value.trim()||'CHF';guardar()};
 ['papel','direccion','telefono','mensaje','boleta','impresion'].forEach(k=>{
   $('cfg'+k[0].toUpperCase()+k.slice(1)).onchange=e=>{db.cfg[k]=e.target.value.trim();guardar();
