@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#141836">
+<meta name="theme-color" content="#221e1b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -302,9 +302,10 @@ html[data-tema=oscuro] .debo,html[data-tema=oscuro] .btnDebo,html[data-tema=oscu
 html[data-tema=oscuro] .debo b.m,html[data-tema=oscuro] .debo small.m,html[data-tema=oscuro] .btnDebo,html[data-tema=oscuro] [style*="color:#b45309"]{color:#f4b43a!important}
 html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
 </style>
+<link rel="stylesheet" href="vidrio.css">
 </head>
 <body>
-<header><div class="hizq"><h1 id="hNombre">MMM Ginebra</h1><small id="hFecha"></small></div><button type="button" id="btnTema" aria-label="Cambiar a modo blanco">☀️</button></header>
+<header><button type="button" id="btnLat" aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h8"/></svg></button><div class="hizq"><h1 id="hNombre">MMM Ginebra</h1><small id="hFecha"></small></div><button type="button" id="btnTema" aria-label="Cambiar a modo blanco">☀️</button></header>
 
 <main>
 <!-- VENDER -->
@@ -347,7 +348,8 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
   <div class="card">
     <h2>Personas que deben</h2>
     <div class="total" style="margin-top:0"><span>Deuda total</span><span id="deudaTotal">0.00</span></div>
-    <input id="buscarFiado" placeholder="🔍 Buscar nombre…" style="margin-top:6px">
+    <div class="filaBusca"><input id="buscarFiado" placeholder="🔍 Buscar nombre…"><button type="button" class="sec" id="btnFiltrar" aria-haspopup="dialog">Filtrar <b id="nFiltros" class="oculto">0</b></button></div>
+    <div id="filtrosAct"></div>
   </div>
   <div id="listaFiados"></div>
 </section>
@@ -449,7 +451,7 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
     <p class="det" style="margin-top:0">Para empezar una caja nueva (otro grupo, otro menú) o borrar lo que hiciste probando la app.</p>
     <button class="rojo btnReiniciar" style="width:100%;padding:15px">🔄 Reiniciar caja</button>
   </div>
-  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.8 · funciona sin internet</p>
+  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.9 · funciona sin internet</p>
 </section>
 </main>
 
@@ -1016,7 +1018,7 @@ function pintarDebo(){
 function pintarFiados(){
   pintarDebo();
   const filtro=$('buscarFiado').value.trim().toLowerCase();
-  const pend=pendientes();
+  const pend=pendientes().filter(v=>typeof pasaFiltroFiado!=='function'||pasaFiltroFiado(v));
   $('deudaTotal').textContent=dinero(pend.reduce((s,v)=>s+v.total,0));
   const grupos={};pend.forEach(v=>{(grupos[v.cliente]=grupos[v.cliente]||[]).push(v)});
   const c=$('listaFiados');c.innerHTML='';
@@ -1536,7 +1538,7 @@ function aplicarTema(t){
   try{localStorage.setItem('caja-mmm-tema',t)}catch(e){}
   const b=$('btnTema');b.textContent=t==='oscuro'?'☀️':'🌙';
   b.setAttribute('aria-label',t==='oscuro'?'Cambiar a modo blanco':'Cambiar a modo oscuro');
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='oscuro'?'#141836':'#f4f1fa';
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='oscuro'?'#221e1b':'#ece5d9';
 }
 $('btnTema').onclick=()=>{
   const t=document.documentElement.dataset.tema==='oscuro'?'blanco':'oscuro',b=$('btnTema');
@@ -1554,5 +1556,23 @@ setTimeout(()=>{const sv=$('v-vender');reanimar(sv,'entra');escalonar(sv)},1000)
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
+<!-- v2.9: barra lateral de vidrio, «Deshacer» y filtro de fiados -->
+<div id="veloLat"></div>
+<aside id="lat" aria-label="Menú" aria-hidden="true">
+  <button type="button" class="cerrarL" id="cerrarLat" aria-label="Cerrar menú"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="marca"><div class="logo">⛪</div><div><b>Caja MMM</b><small id="latNombre">Ginebra · sin internet</small></div></div>
+  <label class="busca"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="latBusca" type="search" placeholder="Buscar quién debe" autocomplete="off" aria-label="Buscar quién debe"></label>
+  <div class="menuL" id="menuL" role="navigation" aria-label="Secciones"></div>
+  <div class="noche"><span>☀️</span><span>Modo de día</span><button type="button" class="interr" id="latDia" aria-pressed="false" aria-label="Modo de día"></button></div>
+  <div class="yo"><div class="avY" id="latAv">?</div><div><b id="latCajero">Sin responsable</b><small>Responsable de caja</small></div></div>
+</aside>
+<div id="snack" role="status" aria-live="polite"><p id="snackTxt"></p><button type="button" id="snackDeshacer">DESHACER</button><i></i></div>
+<div class="modal" id="mFiltro"><div class="hoja">
+  <h3>Filtrar fiados</h3>
+  <h4>GRUPO DE COCINA</h4><div class="chips" data-g="grupo"></div>
+  <h4>DESDE CUÁNDO DEBEN</h4><div class="chips" data-g="cuando"></div>
+  <div class="pieF"><button type="button" class="sec" id="fLimpiar">Limpiar</button><button type="button" class="prim" id="fAplicar">Ver</button></div>
+</div></div>
+<script src="vidrio.js"></script>
 </body>
 </html>

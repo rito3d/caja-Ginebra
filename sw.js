@@ -6,10 +6,13 @@
 //  Al subir una versión nueva, cambia el nombre de CACHE (ej. v1-6).
 //  Las ventas NO están aquí: viven en el teléfono y no se borran.
 // =============================================================
-const CACHE = 'caja-mmm-v2-8-pwa';
+const CACHE = 'caja-mmm-v2-9-pwa';
 const FILES = [
   './', './index.html', './manifest.json', './instalar.js',
-  './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'
+  './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
+  './vidrio.css', './vidrio.js',
+  './fuentes/PlusJakartaSans-500.woff2', './fuentes/PlusJakartaSans-600.woff2', './fuentes/PlusJakartaSans-700.woff2',
+  './fuentes/PlusJakartaSans-800.woff2', './fuentes/JetBrainsMono-700.woff2'
 ];
 
 self.addEventListener('install', e => {

@@ -1,0 +1,209 @@
+/* =============================================================
+   Caja MMM · v2.9 «Vidrio lima»
+   Vidrio gris humo sobre luz cálida y verde lima (oscuro, por defecto) · modo blanco con el mismo estilo.
+   Letras: Plus Jakarta Sans y JetBrains Mono (en /fuentes, funcionan sin internet).
+   Efectos: barra lateral de vidrio, onda al tocar, brillo, borde con luz, mantener apretado, carga → ✔, «Deshacer», filtro desde abajo.
+   ============================================================= */
+@font-face{font-family:"Plus Jakarta Sans";src:url(fuentes/PlusJakartaSans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fuentes/PlusJakartaSans-600.woff2) format("woff2");font-weight:600 650;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fuentes/PlusJakartaSans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fuentes/PlusJakartaSans-800.woff2) format("woff2");font-weight:800 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fuentes/JetBrainsMono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* ---------- colores ---------- */
+html[data-tema=oscuro]{--lima:#d4f55c;--lima2:#b8e03a;--limaTxt:#d4f55c;--tinta:#1b1f10;
+  --fondo:#1d1a17;--card:rgba(70,72,72,.45);--txt:#f4f5f0;--gris:rgba(244,245,240,.62);--linea:rgba(255,255,255,.14);
+  --moradoSuave:rgba(255,255,255,.08);--azulTxt:#d4f55c;--hdr:transparent;--vidrio2:rgba(255,255,255,.07);
+  --tarj:#8ec5ff;--fiado:#ff8f6b;--efec:#f5c542;--amarillo:#f5c542;
+  --sala:radial-gradient(700px 480px at 92% -8%,rgba(255,206,140,.42),transparent 65%),radial-gradient(650px 600px at -10% 105%,rgba(130,160,60,.32),transparent 65%),radial-gradient(500px 420px at 50% 45%,rgba(120,95,70,.28),transparent 70%),linear-gradient(165deg,#4a3f35,#221e1b 55%,#141211)}
+html[data-tema=blanco]{--lima:#d4f55c;--lima2:#b8e03a;--limaTxt:#5c7a00;--tinta:#1b1f10;
+  --fondo:#ece5d9;--card:rgba(255,255,255,.66);--txt:#1e2118;--gris:rgba(30,33,24,.6);--linea:rgba(0,0,0,.1);
+  --moradoSuave:rgba(0,0,0,.05);--azulTxt:#5c7a00;--hdr:transparent;--vidrio2:rgba(0,0,0,.045);
+  --tarj:#2f6fd0;--fiado:#d2561f;--efec:#f5b301;--amarillo:#f5c542;
+  --sala:radial-gradient(700px 480px at 92% -8%,rgba(255,206,140,.6),transparent 65%),radial-gradient(650px 600px at -10% 105%,rgba(170,200,90,.42),transparent 65%),linear-gradient(165deg,#f3ece1,#e3dbcd)}
+html[data-tema]{background:#141211}
+html[data-tema=blanco]{background:#e3dbcd}
+html[data-tema] body{background:var(--sala) fixed!important;font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html[data-tema] h1,html[data-tema] h2,html[data-tema] h3{letter-spacing:-.01em}
+
+/* ---------- cabecera de vidrio con ☰ ---------- */
+html[data-tema] header{background:transparent!important;box-shadow:none!important;border-radius:0;padding-bottom:8px}
+html[data-tema] header:after{display:none}
+html[data-tema] header h1{text-transform:none;letter-spacing:-.01em;font-size:22px}
+html[data-tema] header h1:before{content:""}
+html[data-tema] header small{font:700 11px "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+#btnLat,html[data-tema] #btnTema{flex:none;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--card)!important;border:1px solid var(--linea)!important;color:var(--txt);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+
+/* ---------- tarjetas y botones de vidrio ---------- */
+html[data-tema] .card{background:var(--card);border-color:var(--linea);border-radius:24px;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:none}
+html[data-tema] input,html[data-tema] select{background:var(--vidrio2)!important;border-color:var(--linea)!important;color:var(--txt)!important;border-radius:16px}
+html[data-tema] input:focus,html[data-tema] select:focus{border-color:var(--lima2)!important;box-shadow:0 0 0 4px rgba(212,245,92,.22)!important}
+html[data-tema] select option{background:#2b2926;color:#f4f5f0}
+html[data-tema] button{border-radius:99px}
+html[data-tema] .sec,html[data-tema] .cerrarSec,html[data-tema] .trato button{background:var(--vidrio2)!important;color:var(--txt)!important;border:1px solid var(--linea)}
+html[data-tema] .tarj{background:var(--tarj)!important;color:#0f1a2a!important}
+html[data-tema=blanco] .tarj{color:#fff!important}
+html[data-tema] .efec{background:var(--efec)!important;color:var(--tinta)!important}
+html[data-tema] .fiado{background:var(--fiado)!important;color:#2a0d02!important}
+html[data-tema=blanco] .fiado{color:#fff!important}
+html[data-tema] .mixto{background:linear-gradient(90deg,var(--efec),var(--tarj))!important;color:var(--tinta)!important}
+html[data-tema] .rojo{background:rgba(255,107,107,.14)!important;color:#ff8f8f!important;border:1px solid rgba(255,107,107,.5)}
+html[data-tema=blanco] .rojo{color:#b42b2b!important}
+html[data-tema] .cat .ico{background:var(--lima);color:var(--tinta);border-radius:50%}
+html[data-tema] .cat .ico.am{background:var(--efec)}
+html[data-tema] .cat b{font-weight:800}
+html[data-tema] .cat span,html[data-tema] .det{color:var(--gris)}
+html[data-tema] .turnoLinea{background:rgba(212,245,92,.16)!important;border:1px solid rgba(212,245,92,.55)!important;box-shadow:none;color:var(--txt)!important;border-radius:99px;font-size:14px}
+html[data-tema] .turnoLinea b{color:var(--txt)!important}
+
+/* menús */
+html[data-tema] .prod{background:var(--card)!important;border:1px solid var(--linea)!important;border-radius:22px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:none;color:var(--txt)}
+html[data-tema] .prod .foto{margin:10px 10px 0;border-radius:16px;height:80px}
+html[data-tema] .prod .n{font-weight:700;font-size:16px;text-align:left;padding:9px 12px 0}
+html[data-tema] .prod .pr{color:var(--limaTxt)!important;font:700 15px "JetBrains Mono",ui-monospace,Consolas,monospace;text-align:left;padding:3px 12px 12px}
+html[data-tema] .prod.sel{border-color:var(--lima)!important;box-shadow:0 0 0 2px rgba(212,245,92,.32)!important}
+html[data-tema] .prod .badge{background:var(--lima);color:var(--tinta)!important;box-shadow:0 3px 12px rgba(190,230,60,.45)}
+html[data-tema] .prod .menos,html[data-tema] .prod .lapiz{background:rgba(0,0,0,.5)!important;color:#fff!important}
+html[data-tema] .agregar{border-color:var(--linea)!important}
+html[data-tema] .qty button{background:var(--lima)!important;color:var(--tinta)!important}
+html[data-tema] .qty button:first-child{background:var(--vidrio2)!important;color:var(--txt)!important;border:1px solid var(--linea)}
+html[data-tema] .menu .p{color:var(--limaTxt)!important;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+html[data-tema] .monto{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+html[data-tema] .totalGrande b{color:var(--txt)!important;font-weight:800;letter-spacing:-.02em}
+html[data-tema] .totalGrande small{font:700 11px "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.16em}
+
+/* carrito flotante (FAB) */
+html[data-tema] .fab{border-radius:22px;background:var(--vidrio2);color:var(--tinta);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html[data-tema] .fab.activo{background:var(--lima)!important;box-shadow:0 10px 26px rgba(190,230,60,.45)}
+html[data-tema] .fab .num{background:var(--tinta)!important;color:var(--lima)!important;border-color:transparent!important}
+body.consnack .fab{bottom:calc(170px + env(safe-area-inset-bottom))}
+.fab{transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),background-color 200ms ease,bottom 250ms var(--ease-out)}
+
+/* barra de pestañas de vidrio */
+html[data-tema] nav{background:var(--card)!important;border:1px solid var(--linea)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 14px 34px rgba(0,0,0,.35)!important}
+html[data-tema] nav .pill{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+html[data-tema=blanco] nav .pill{background:#fff!important;border-color:rgba(0,0,0,.14)!important}
+html[data-tema] nav button{color:var(--gris)!important;font-weight:700}
+html[data-tema] nav button.on{color:var(--txt)!important}
+
+/* hojas (ventanas desde abajo) */
+html[data-tema] .modal{background:rgba(8,7,6,.5)}
+html[data-tema] .modal .hoja{background:rgba(44,43,41,.9);border:1px solid var(--linea);border-bottom:0;-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);border-radius:30px 30px 0 0}
+html[data-tema=blanco] .modal .hoja{background:rgba(252,251,248,.95)}
+html[data-tema] .modal .hoja:before{background:var(--linea)}
+html[data-tema] .billetes button,html[data-tema] .teclado button{background:var(--vidrio2)!important;color:var(--txt)!important;border:1px solid var(--linea)}
+html[data-tema] .billetes button.on{background:var(--lima)!important;color:var(--tinta)!important}
+html[data-tema] .caja{background:var(--vidrio2)!important;border-color:var(--linea)!important;border-radius:18px}
+html[data-tema] .toast{background:rgba(30,29,27,.92)!important;border:1px solid var(--linea);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f4f5f0}
+html[data-tema] .exito i{background:radial-gradient(circle at 35% 30%,#ecff9a,#b8e03a);color:var(--tinta)}
+html[data-tema] .exito i:before{border-color:var(--lima)}
+html[data-tema] .splash{background:radial-gradient(70% 45% at 50% 48%,#5a4a3a 0%,#221e1b 60%,#0c0b0a 100%)}
+html[data-tema] .splash .logo{background:radial-gradient(circle at 35% 30%,#ecff9a,#b8e03a);border-radius:50%;box-shadow:0 0 60px rgba(212,245,92,.45)}
+html[data-tema] .splash h1 span{color:var(--lima)}
+html[data-tema] .splash p{color:rgba(244,245,240,.7)}
+html[data-tema] .splash .barra i{background:var(--lima)}
+
+/* ---------- borde con luz: total del cierre ---------- */
+@property --vg{syntax:'<angle>';inherits:false;initial-value:0deg}
+html[data-tema] .grande{background:var(--card)!important;color:var(--txt)!important;border:1px solid var(--linea)!important;box-shadow:none!important;border-radius:24px;isolation:isolate}
+html[data-tema] .grande small{color:var(--gris)!important;font:700 11px "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.16em}
+html[data-tema] .grande b{color:var(--txt)!important;font-weight:800;letter-spacing:-.02em;font-size:40px}
+html[data-tema] .grande:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--vg),transparent 0 68%,var(--lima) 84%,#fff 90%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:vgira 3s linear infinite}
+@keyframes vgira{to{--vg:360deg}}
+
+/* ---------- barra lateral de vidrio ---------- */
+#veloLat{position:fixed;inset:0;z-index:40;background:rgba(5,5,5,.45);opacity:0;pointer-events:none;transition:opacity 250ms var(--ease-out)}
+#veloLat.ver{opacity:1;pointer-events:auto}
+#lat{position:fixed;z-index:41;top:calc(10px + env(safe-area-inset-top));bottom:calc(10px + env(safe-area-inset-bottom));left:10px;width:min(310px,84vw);display:flex;flex-direction:column;padding:16px 12px 12px;border-radius:30px;color:var(--txt);
+  background:rgba(70,72,72,.58);border:1px solid var(--linea);-webkit-backdrop-filter:blur(28px) saturate(1.35);backdrop-filter:blur(28px) saturate(1.35);box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);
+  transform:translateX(-115%);transition:transform 350ms var(--ease-drawer);overflow:hidden;isolation:isolate}
+html[data-tema=blanco] #lat{background:rgba(255,255,255,.78)}
+#lat.ver{transform:none}
+#lat:before{content:"";position:absolute;z-index:-1;width:200px;height:200px;left:var(--mx,65%);top:var(--my,30%);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(190,235,60,.5),transparent 65%);filter:blur(16px);transition:left .25s,top .25s;pointer-events:none}
+#lat .cerrarL{position:absolute;top:22px;right:12px;width:36px;height:36px;border-radius:50%;padding:0;background:#f6f7f2;color:#222;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#lat .marca{display:flex;align-items:center;gap:12px;padding:2px 46px 14px 4px}
+#lat .logo{flex:none;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ecff9a,#b8e03a);display:grid;place-items:center;font-size:22px;box-shadow:0 0 22px rgba(212,245,92,.45)}
+#lat .marca b{display:block;font-size:19px;font-weight:800;line-height:1.1}
+#lat .marca small{color:var(--gris);font-size:13px}
+#lat .busca{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border-radius:99px;border:1px solid var(--linea);background:var(--vidrio2);margin:0 0 4px}
+#lat .busca input{flex:1;border:0!important;background:transparent!important;box-shadow:none!important;padding:0;font-size:16px;outline:0}
+#lat .grupoL{font:700 11px "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--gris);margin:14px 12px 6px}
+#lat .menuL{flex:1;overflow-y:auto;scrollbar-width:none}
+#lat .it{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:0 14px;border:1px solid transparent;border-radius:99px;background:transparent;color:inherit;text-align:left;font-size:16px;font-weight:600}
+#lat .it.on{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.1)}
+html[data-tema=blanco] #lat .it.on{border-color:rgba(0,0,0,.18);background:#fff}
+#lat .it .tx{flex:1}
+#lat .it .ico{width:24px;text-align:center;font-size:19px}
+#lat .it .cn{font-size:12px;font-weight:800;min-width:24px;height:24px;border-radius:99px;background:var(--lima);color:var(--tinta);display:grid;place-items:center;padding:0 7px}
+#lat .it .pt{width:8px;height:8px;border-radius:50%;background:var(--lima);box-shadow:0 0 8px var(--lima)}
+#lat .it .fl{transition:transform 250ms var(--ease-out)}
+#lat .it[aria-expanded=false] .fl{transform:rotate(180deg)}
+#lat .sub{display:grid;grid-template-rows:1fr;transition:grid-template-rows 300ms var(--ease-out)}
+#lat .sub.cerrado{grid-template-rows:0fr}
+#lat .sub>div{overflow:hidden;margin-left:26px;border-left:1.5px solid var(--linea)}
+#lat .sub button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 14px;border-radius:12px;background:transparent;color:inherit;font-size:15px;font-weight:500;text-align:left}
+#lat .sub button.on{font-weight:800}
+#lat .sub .p{width:8px;height:8px;border-radius:50%;flex:none}
+#lat .sub .vacioL{padding:8px 14px;color:var(--gris);font-size:14px}
+#lat .noche{display:flex;align-items:center;gap:14px;min-height:50px;padding:0 14px;font-weight:600}
+#lat .interr{margin-left:auto;width:52px;height:30px;padding:0;border-radius:99px;background:rgba(255,255,255,.22);position:relative;transition:background 250ms}
+#lat .interr:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform 250ms var(--ease-out);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#lat .interr[aria-pressed=true]{background:var(--lima)}
+#lat .interr[aria-pressed=true]:after{transform:translateX(22px)}
+#lat .yo{display:flex;align-items:center;gap:12px;border-top:1px solid var(--linea);padding:12px 6px 2px}
+#lat .avY{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:#2c2f26;color:#f4f5f0;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:800}
+#lat .avY:after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#3ecf8e;border:2px solid #333}
+#lat .yo b{display:block;font-size:15px}#lat .yo small{color:var(--gris);font-size:12.5px}
+
+/* ---------- efectos de botones ---------- */
+.v-capa{position:fixed;z-index:9999;pointer-events:none;overflow:hidden}
+.v-onda{position:absolute;border-radius:50%;background:rgba(212,245,92,.45);transform:scale(0);animation:vonda .55s ease-out forwards}
+@keyframes vonda{to{transform:scale(4);opacity:0}}
+.v-brillo{position:absolute;top:-10%;bottom:-10%;left:-60%;width:45%;transform:skewX(-20deg);background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);animation:vbrillo .6s ease-out forwards}
+@keyframes vbrillo{to{left:130%}}
+.v-agua{position:absolute;left:-10%;right:-10%;bottom:0;height:0;background:rgba(255,107,107,.55)}
+.v-agua:before{content:"";position:absolute;left:0;right:0;top:-8px;height:16px;background:radial-gradient(12px 8px at 12px 8px,rgba(255,107,107,.55) 98%,transparent) 0 0/24px 16px repeat-x;animation:vola 1s linear infinite}
+@keyframes vola{to{background-position:24px 0}}
+.v-aviso{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:700 10px "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.1em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.v-morph{position:relative;transition:width 300ms var(--ease-out),padding 300ms var(--ease-out)!important;overflow:hidden;white-space:nowrap}
+.v-morph.v-carga,.v-morph.v-listo{color:transparent!important;padding-left:0!important;padding-right:0!important;pointer-events:none}
+.v-morph.v-listo{background:var(--lima)!important}
+.v-gira{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid rgba(0,0,0,.2);border-top-color:#1b1f10;animation:vg .7s linear infinite}
+@keyframes vg{to{transform:rotate(1turn)}}
+.v-ok{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px}
+.v-ok path{stroke-dasharray:30;stroke-dashoffset:30;animation:vtraza .35s ease-out forwards}
+@keyframes vtraza{to{stroke-dashoffset:0}}
+
+/* ---------- «Deshacer» (snackbar) ---------- */
+#snack{position:fixed;left:50%;width:min(560px,calc(100% - 28px));bottom:calc(100px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:18px;background:#f4f5f0;color:#1b1f10;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:transform 250ms var(--ease-out),opacity 200ms;overflow:hidden}
+#snack.ver{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#snack p{flex:1;margin:0;font-size:15px;font-weight:600}
+#snack button{background:#1b1f10;color:#d4f55c;font-weight:800;padding:0 16px;min-height:44px;border-radius:99px;font-size:14px}
+#snack i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#8aa800;transform-origin:left}
+#snack.ver i{animation:vtiempo 6s linear forwards}
+@keyframes vtiempo{to{transform:scaleX(0)}}
+
+/* ---------- filtrar fiados ---------- */
+.filaBusca{display:flex;gap:8px;align-items:center;margin-top:6px}
+.filaBusca input{flex:1;margin:0!important}
+#btnFiltrar{flex:none;height:48px;padding:0 16px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+#btnFiltrar.on{background:var(--lima)!important;color:var(--tinta)!important;border-color:var(--lima)}
+#btnFiltrar b{background:var(--tinta);color:var(--lima);border-radius:99px;font-size:11px;min-width:18px;height:18px;display:inline-grid;place-items:center;padding:0 4px}
+#filtrosAct{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+#filtrosAct:empty{display:none}
+#filtrosAct button{padding:6px 12px;font-size:13px;background:rgba(212,245,92,.16);border:1px solid var(--lima2);color:var(--txt)}
+#mFiltro h4{margin:16px 0 8px;font:700 11px "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--gris)}
+#mFiltro .chips{display:flex;gap:8px;flex-wrap:wrap}
+#mFiltro .chips button{padding:10px 15px;font-size:15px;font-weight:600;background:var(--vidrio2);border:1px solid var(--linea);color:var(--txt)}
+#mFiltro .chips button.sel{background:var(--lima);color:var(--tinta);border-color:var(--lima)}
+#mFiltro .pieF{display:flex;gap:10px;margin-top:20px}
+#mFiltro .pieF button{flex:1;padding:15px}
+#mFiltro .pieF .prim{flex:2;background:var(--lima);color:var(--tinta)}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-tema] .grande:before,.v-agua:before,.v-onda,.v-brillo,.v-gira{animation:none!important}
+  .v-onda,.v-brillo{display:none}
+  #lat,#snack{transition:none}
+}
