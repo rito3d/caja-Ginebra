@@ -29,6 +29,7 @@
     $('latAv').textContent = (String(db.cfg.cajero || '?').replace(/^Hn[oa]\.?\s*/i, '')[0] || '?').toUpperCase();
     $('latDia').setAttribute('aria-pressed', document.documentElement.dataset.tema === 'blanco');
   }
+  window.pintarLat = pintarLat;
   function abrirLat() { pintarLat(); lat.classList.add('ver'); velo.classList.add('ver'); lat.setAttribute('aria-hidden', 'false'); }
   function cerrarLat() { lat.classList.remove('ver'); velo.classList.remove('ver'); lat.setAttribute('aria-hidden', 'true'); }
   $('btnLat').onclick = abrirLat; $('cerrarLat').onclick = cerrarLat; velo.onclick = cerrarLat;

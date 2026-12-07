@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-estilo="tablero">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#221e1b">
+<meta name="theme-color" content="#F5F4FA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <script src="instalar.js" defer></script>
 <title>Caja MMM Ginebra</title>
-<script>try{document.documentElement.dataset.tema=localStorage.getItem('caja-mmm-tema')||'oscuro'}catch(e){document.documentElement.dataset.tema='oscuro'}</script>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('caja-mmm-tema3')||'blanco'}catch(e){document.documentElement.dataset.tema='blanco'}</script>
 <style>
 :root{--azul:#6d28d9;--azul2:#7c3aed;--fondo:#f4f1fa;--card:#fff;--txt:#1c1430;--gris:#857e99;--linea:#e7e2f1;
 --efec:#f5b301;--tarj:#6d28d9;--fiado:#ea7a12;--rojo:#dc2647;
@@ -303,6 +303,7 @@ html[data-tema=oscuro] .debo b.m,html[data-tema=oscuro] .debo small.m,html[data-
 html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
 </style>
 <link rel="stylesheet" href="vidrio.css">
+<link rel="stylesheet" href="tablero.css">
 </head>
 <body>
 <header><button type="button" id="btnLat" aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h8"/></svg></button><div class="hizq"><h1 id="hNombre">MMM Ginebra</h1><small id="hFecha"></small></div><button type="button" id="btnTema" aria-label="Cambiar a modo blanco">☀️</button></header>
@@ -387,7 +388,9 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
   </div>
   <div class="card">
     <h2>Menús y precios</h2>
+    <p class="det" style="margin-top:0">Toca 📷 para ponerle foto a cada menú (sale en «Vender» y en el «Plato del día»: el primero de la lista).</p>
     <div id="editMenus"></div>
+    <input type="file" id="fileFotoMenu" accept="image/*" class="oculto">
     <button class="sec" id="btnAddMenu" style="width:100%;margin-top:8px">＋ Añadir menú</button>
   </div>
   <div class="card">
@@ -457,7 +460,7 @@ html[data-tema=oscuro] .toast{background:#2a3060;border:1px solid #4a5088}
     <p class="det" style="margin-top:0">Para empezar una caja nueva (otro grupo, otro menú) o borrar lo que hiciste probando la app.</p>
     <button class="rojo btnReiniciar" style="width:100%;padding:15px">🔄 Reiniciar caja</button>
   </div>
-  <p class="det" style="text-align:center">Caja MMM Ginebra · v2.10 · funciona sin internet</p>
+  <p class="det" style="text-align:center">Caja MMM Ginebra · v3.0 · funciona sin internet</p>
 </section>
 </main>
 
@@ -716,7 +719,7 @@ function tarjeta(m,i,cesta,esAcomp){
   const n=cesta[m.id]||0,b=document.createElement('div'),clave=m.id+(esAcomp?'a':'m');b.className='prod'+(n?' sel':'')+(tocado===clave?' toco':'');if(tocado===clave)tocado=null;b.setAttribute('role','button');b.tabIndex=0;
   b.setAttribute('aria-label','Añadir '+m.nombre);
   b.innerHTML=`<div class="badge">${n||''}</div><button class="menos" aria-label="Quitar uno">−</button>${esAcomp?'<button class="lapiz" aria-label="Corregir">✏️</button>':''}
-    <div class="foto" style="background:linear-gradient(135deg,${FONDOS[i%FONDOS.length]})">${emojiDe(m.nombre)}</div><div class="n">${esc(m.nombre)}</div><div class="pr">${dinero(m.precio)}</div>`;
+    <div class="foto" style="background:linear-gradient(135deg,${FONDOS[i%FONDOS.length]})">${m.foto?`<img src="${m.foto}" alt="">`:emojiDe(m.nombre)}</div><div class="estr" aria-hidden="true">★★★★★</div><div class="n">${esc(m.nombre)}</div><div class="pie"><div class="pr">${dinero(m.precio)}</div><span class="mas" aria-hidden="true">+</span></div>`;
   b.onclick=e=>{if(e.target.closest('.menos,.lapiz'))return;cesta[m.id]=(cesta[m.id]||0)+1;tocado=clave;pintarVender()};
   b.querySelector('.menos').onclick=()=>{cesta[m.id]=Math.max(0,(cesta[m.id]||0)-1);pintarVender()};
   if(esAcomp)b.querySelector('.lapiz').onclick=()=>editarAcomp(m);
@@ -726,8 +729,8 @@ function tarjeta(m,i,cesta,esAcomp){
 function pintarCarrito(){
   const c=$('carritoItems');c.innerHTML='';
   const filas=[...db.menus.map(m=>[m,carrito]),...acompHoy().map(a=>[a,carritoA])].filter(([m,k])=>k[m.id]>0);
-  filas.forEach(([m,k])=>{const r=document.createElement('div');r.className='menu';
-    r.innerHTML=`<div><div class="n">${esc(m.nombre)}</div><div class="p">${dinero(m.precio*k[m.id])}</div></div>
+  filas.forEach(([m,k],j)=>{const r=document.createElement('div');r.className='menu';
+    r.innerHTML=`<div class="mini" style="background:linear-gradient(135deg,${FONDOS[j%FONDOS.length]})">${m.foto?`<img src="${m.foto}" alt="">`:emojiDe(m.nombre)}</div><div><div class="n">${esc(m.nombre)}</div><div class="p">${dinero(m.precio*k[m.id])}</div></div>
       <div class="qty"><button aria-label="Quitar">−</button><span>${k[m.id]}</span><button aria-label="Añadir">＋</button></div>`;
     const [menos,mas]=r.querySelectorAll('button');
     menos.onclick=()=>{k[m.id]--;pintarVender();if(!totalCarrito())cerrarCarrito()};mas.onclick=()=>{k[m.id]++;pintarVender()};c.append(r)});
@@ -1470,14 +1473,26 @@ function pintarAjustes(){
   if(!db.menus.length)c.innerHTML='<div class="vacio">No hay menús.</div>';
   db.menus.forEach(m=>{
     const r=document.createElement('div');r.className='row';r.style.cssText='margin-bottom:8px;align-items:center';
-    r.innerHTML=`<input value="${esc(m.nombre)}" aria-label="Nombre del menú" style="flex:2"><input value="${(m.precio/100).toFixed(2)}" inputmode="decimal" aria-label="Precio" style="flex:1"><button class="rojo" style="flex:0 0 46px;height:46px" aria-label="Borrar">✕</button>`;
-    const [n,p,b]=r.children;
+    r.innerHTML=`<button type="button" class="fotoMenu" aria-label="Foto del menú">${m.foto?`<img src="${m.foto}" alt="">`:'📷'}</button><input value="${esc(m.nombre)}" aria-label="Nombre del menú" style="flex:2"><input value="${(m.precio/100).toFixed(2)}" inputmode="decimal" aria-label="Precio" style="flex:1"><button class="rojo" style="flex:0 0 46px;height:46px" aria-label="Borrar">✕</button>`;
+    const [f,n,p,b]=r.children;
+    f.onclick=()=>m.foto?preguntar('📷 Foto de «'+m.nombre+'»','',[{t:'🖼 Cambiar foto',c:'tarj',f:()=>elegirFoto(m)},{t:'🗑 Quitar foto',c:'rojo',f:()=>{delete m.foto;guardar();pintarAjustes();aviso('Foto quitada')}}]):elegirFoto(m);
     n.onchange=()=>{m.nombre=n.value.trim()||'Menú';guardar()};
     p.onchange=()=>{m.precio=aCent(p.value);p.value=(m.precio/100).toFixed(2);guardar()};
     b.onclick=()=>preguntar('¿Borrar «'+m.nombre+'»?','Las ventas ya hechas no se borran.',[{t:'Borrar menú',c:'rojo',f:()=>{db.menus=db.menus.filter(x=>x!==m);guardar();pintarAjustes()}}]);
     c.append(r);
   });
 }
+/* Foto de un menú: se achica (máx. 480 px) y se guarda en el teléfono, como el logo */
+let menuFoto=null;
+function elegirFoto(m){menuFoto=m;$('fileFotoMenu').click()}
+$('fileFotoMenu').onchange=e=>{
+  const f=e.target.files[0],m=menuFoto;e.target.value='';if(!f||!m)return;
+  const im=new Image(),url=URL.createObjectURL(f);
+  im.onload=()=>{const L=480,k=Math.min(1,L/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement('canvas');
+    cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
+    m.foto=cv.toDataURL('image/jpeg',.72);URL.revokeObjectURL(url);guardar();pintarAjustes();aviso('📷 Foto guardada')};
+  im.onerror=()=>aviso('No se pudo leer esa imagen');im.src=url;
+};
 $('btnAddGrupo').onclick=()=>{db.grupos.push('Nuevo grupo');guardar();pintarAjustes();const ins=$('editGrupos').querySelectorAll('input');const u=ins[ins.length-1];u.focus();u.select()};
 $('btnAddMenu').onclick=()=>{db.menus.push({id:uid(),nombre:'Nuevo menú',precio:1000});guardar();pintarAjustes()};
 $('cfgNombre').onchange=e=>{db.cfg.nombre=e.target.value.trim()||'MMM Ginebra';guardar();cabecera()};
@@ -1554,10 +1569,10 @@ document.querySelectorAll('.btnReiniciar').forEach(b=>b.onclick=reiniciarCaja);
 /* Tema oscuro / blanco: se guarda aparte, no toca las ventas */
 function aplicarTema(t){
   document.documentElement.dataset.tema=t;
-  try{localStorage.setItem('caja-mmm-tema',t)}catch(e){}
+  try{localStorage.setItem('caja-mmm-tema3',t)}catch(e){}
   const b=$('btnTema');b.textContent=t==='oscuro'?'☀️':'🌙';
   b.setAttribute('aria-label',t==='oscuro'?'Cambiar a modo blanco':'Cambiar a modo oscuro');
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='oscuro'?'#221e1b':'#ece5d9';
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='oscuro'?'#121022':'#F5F4FA';
 }
 $('btnTema').onclick=()=>{
   const t=document.documentElement.dataset.tema==='oscuro'?'blanco':'oscuro',b=$('btnTema');
@@ -1593,5 +1608,6 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
   <div class="pieF"><button type="button" class="sec" id="fLimpiar">Limpiar</button><button type="button" class="prim" id="fAplicar">Ver</button></div>
 </div></div>
 <script src="vidrio.js"></script>
+<script src="tablero.js"></script>
 </body>
 </html>

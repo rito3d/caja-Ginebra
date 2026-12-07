@@ -1,0 +1,389 @@
+/* =============================================================
+   Caja MMM · v3.0 «Tablero»
+   Estilo de panel de comida: barra lateral morada oscura con botón amarillo, fondo claro,
+   tarjetas blancas con foto, botón + morado y panel de pedido a la derecha (en tableta/PC).
+   En el teléfono: mismas tarjetas, barra inferior y carrito que sube desde abajo.
+   Va después de vidrio.css y lo reemplaza visualmente; no cambia cómo se guardan las ventas.
+   ============================================================= */
+html[data-estilo=tablero][data-tema=blanco]{color-scheme:light;
+  --morado:#6b3df0;--morado2:#5428d8;--moradoClaro:#efe9ff;--amar:#ffe14d;--amar2:#ffd21f;--verde:#1f7a3a;--naranja:#ff8a3d;
+  --fondo:#f3f2fa;--card:#fff;--txt:#17123a;--gris:#8a86a6;--linea:#ebe9f5;--vidrio2:#f5f4fb;
+  --lat1:#2a1163;--lat2:#160838;--latTxt:#d9d3f5;
+  --lima:#6b3df0;--lima2:#5428d8;--limaTxt:#6b3df0;--tinta:#fff;--azulTxt:#6b3df0;--moradoSuave:#efe9ff;
+  --tarj:#6b3df0;--efec:#ffd21f;--fiado:#ff8a3d;--amarillo:#ffe14d;--sombra:0 6px 22px rgba(40,20,110,.07)}
+html[data-estilo=tablero][data-tema=oscuro]{color-scheme:dark;
+  --morado:#8a63ff;--morado2:#7448ff;--moradoClaro:#2a2258;--amar:#ffe14d;--amar2:#ffd21f;--verde:#1f7a3a;--naranja:#ff9a55;
+  --fondo:#100d24;--card:#1b173c;--txt:#f5f3ff;--gris:#a7a2cc;--linea:#2c2659;--vidrio2:#231e4a;
+  --lat1:#1d0c4a;--lat2:#0b0520;--latTxt:#cfc7f4;
+  --lima:#8a63ff;--lima2:#7448ff;--limaTxt:#b49bff;--tinta:#fff;--azulTxt:#b49bff;--moradoSuave:#2a2258;
+  --tarj:#8a63ff;--efec:#ffd21f;--fiado:#ff9a55;--amarillo:#ffe14d;--sombra:0 6px 22px rgba(0,0,0,.3)}
+html[data-estilo=tablero][data-tema]{background:var(--fondo)}
+html[data-estilo=tablero][data-tema] body{background:var(--fondo)!important}
+
+/* ---------- cabecera: «Hola, …» + buscador + botones redondos + avatar ---------- */
+html[data-estilo=tablero][data-tema] header{background:transparent!important;padding:calc(16px + env(safe-area-inset-top)) 16px 8px;gap:10px}
+html[data-estilo=tablero][data-tema] header h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
+html[data-estilo=tablero][data-tema] header small{font:600 13px "Plus Jakarta Sans",sans-serif;letter-spacing:0;text-transform:none;color:var(--gris)}
+html[data-estilo=tablero] #btnLat,html[data-estilo=tablero][data-tema] #btnTema,.tbIco{flex:none;width:42px;height:42px;border-radius:13px!important;padding:0;display:grid;place-items:center;font-size:18px;
+  background:var(--card)!important;border:1px solid var(--linea)!important;color:var(--txt)!important;box-shadow:var(--sombra);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tbBusca{display:none;align-items:center;gap:8px;height:42px;width:260px;padding:0 16px;border-radius:99px;background:var(--card);border:1px solid var(--linea);color:var(--gris);box-shadow:var(--sombra)}
+.tbBusca input{border:0!important;background:transparent!important;padding:0;font-size:14px;box-shadow:none!important;color:var(--txt)!important}
+.tbAv{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#17123a;background:linear-gradient(135deg,var(--amar),var(--naranja));box-shadow:var(--sombra)}
+
+/* ---------- tarjetas y campos ---------- */
+html[data-estilo=tablero][data-tema] .card{background:var(--card)!important;border:1px solid var(--linea)!important;border-radius:20px;box-shadow:var(--sombra);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-estilo=tablero][data-tema] input,html[data-estilo=tablero][data-tema] select{background:var(--vidrio2)!important;border:1.5px solid var(--linea)!important;color:var(--txt)!important;border-radius:14px}
+html[data-estilo=tablero][data-tema] input:focus,html[data-estilo=tablero][data-tema] select:focus{border-color:var(--morado)!important;box-shadow:0 0 0 4px rgba(107,61,240,.15)!important}
+html[data-estilo=tablero][data-tema] select option{background:var(--card);color:var(--txt)}
+html[data-estilo=tablero][data-tema] button{border-radius:14px}
+html[data-estilo=tablero][data-tema] .sec,html[data-estilo=tablero][data-tema] .cerrarSec,html[data-estilo=tablero][data-tema] .trato button{background:var(--moradoClaro)!important;color:var(--morado)!important;border:0}
+html[data-estilo=tablero][data-tema=oscuro] .sec,html[data-estilo=tablero][data-tema=oscuro] .trato button{color:#d6c9ff!important}
+html[data-estilo=tablero][data-tema] .tarj{background:var(--morado)!important;color:#fff!important}
+html[data-estilo=tablero][data-tema] .efec{background:var(--amar)!important;color:#17123a!important}
+html[data-estilo=tablero][data-tema] .fiado{background:var(--naranja)!important;color:#fff!important}
+html[data-estilo=tablero][data-tema] .mixto{background:linear-gradient(90deg,var(--amar),#b79bff)!important;color:#17123a!important}
+html[data-estilo=tablero][data-tema] .det,html[data-estilo=tablero][data-tema] .cat span{color:var(--gris)}
+
+/* ---------- arriba de «Vender»: banner «Plato del día» + «Caja de hoy» ---------- */
+.tbTop{display:grid;gap:12px;margin-bottom:16px}
+.tbTop:empty{display:none}
+.tbBanner{position:relative;overflow:hidden;border-radius:22px;min-height:168px;padding:18px 18px 16px;color:#fff;cursor:pointer;
+  background:radial-gradient(120px 90px at 8% 10%,rgba(120,210,90,.55),transparent 70%),radial-gradient(160px 120px at 95% 100%,rgba(80,190,90,.45),transparent 70%),linear-gradient(135deg,#0f5a2b,#18803c 55%,#0d4a24);
+  box-shadow:0 12px 28px rgba(15,90,43,.28);display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+.tbBanner:before,.tbBanner:after{content:"";position:absolute;width:120px;height:60px;border-radius:0 100% 0 100%;background:rgba(140,220,90,.35);transform:rotate(-30deg);top:-18px;left:38%;pointer-events:none}
+.tbBanner:after{width:90px;height:44px;top:auto;bottom:-14px;left:-20px;transform:rotate(25deg);background:rgba(160,230,100,.3)}
+.tbBanner .tag{display:inline-block;background:var(--naranja);color:#fff;font:800 10px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;padding:4px 10px;border-radius:6px;transform:skewX(-8deg)}
+.tbBanner h2{margin:8px 0 4px;font-size:30px;line-height:.95;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;color:#fff}
+.tbBanner h2 span{display:block;color:var(--amar)}
+.tbBanner .nom{font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;opacity:.95}
+.tbBanner .pz{display:flex;align-items:center;gap:10px;margin-top:10px}
+.tbBanner .pz b{font-size:20px;font-weight:800}
+.tbBanner .pz button{background:var(--amar)!important;color:#17123a!important;padding:8px 14px;font-size:14px;border-radius:12px!important}
+.tbBanner .ft{position:relative;z-index:1;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font-size:64px;background:rgba(255,255,255,.14);box-shadow:0 0 0 8px rgba(255,255,255,.07);overflow:hidden}
+.tbBanner .ft img{width:100%;height:100%;object-fit:cover}
+.tbLado{display:grid;gap:12px}
+.tbSaldo{border-radius:20px;padding:14px;background:linear-gradient(135deg,var(--morado),var(--morado2));color:#fff;display:flex;align-items:center;gap:10px;box-shadow:0 12px 26px rgba(107,61,240,.3)}
+.tbSaldo .s{flex:1;min-width:0;background:rgba(255,255,255,.95);color:#17123a;border-radius:14px;padding:9px 12px}
+.tbSaldo .s small{display:block;font-size:12px;font-weight:700;color:#6b6790}
+.tbSaldo .s b{font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.tbSaldo button{flex:none;width:64px;padding:8px 0 6px!important;display:grid;place-items:center;gap:2px;font-size:11.5px!important;font-weight:700;color:#fff!important;background:transparent!important;border-radius:14px!important}
+.tbSaldo button i{font-style:normal;width:44px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--amar);color:#17123a}
+.tbSaldo button+button i{background:#8be07a}
+.tbTurno{background:var(--card);border:1px solid var(--linea);border-radius:20px;padding:12px 14px;box-shadow:var(--sombra)}
+.tbTurno small{display:block;font:800 10.5px "Plus Jakarta Sans",sans-serif;letter-spacing:.1em;color:var(--gris);text-transform:uppercase}
+.tbTurno b{display:block;font-size:16px;font-weight:800;margin:3px 0 2px}
+.tbTurno p{margin:0 0 10px;color:var(--gris);font-size:13.5px}
+.tbTurno .bt{display:flex;gap:8px}
+.tbTurno .bt button{padding:8px 14px;font-size:13px;border-radius:10px!important}
+.tbTurno .bt .p{background:var(--morado)!important;color:#fff!important}
+.tbTurno .bt .o{background:transparent!important;color:var(--morado)!important;border:1.5px solid var(--morado)!important}
+html[data-estilo=tablero] .turnoLinea{display:none!important}
+
+/* ---------- categorías con iconos ---------- */
+.tbCatTit,html[data-estilo=tablero][data-tema] .cat{display:flex;align-items:center;gap:10px;margin:6px 2px 10px}
+.tbCatTit b,html[data-estilo=tablero][data-tema] .cat b{flex:1;font-size:18px;font-weight:800;letter-spacing:-.01em}
+html[data-estilo=tablero][data-tema] .cat .ico{display:none}
+html[data-estilo=tablero][data-tema] .cat span:not(:empty){background:var(--card);border:1px solid var(--linea);color:var(--gris);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;box-shadow:var(--sombra)}
+.tbCats{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 8px;scrollbar-width:none}
+.tbCats::-webkit-scrollbar{display:none}
+.tbCats button{flex:none;width:82px;height:86px;display:grid;place-items:center;align-content:center;gap:6px;padding:0;border-radius:16px!important;background:var(--card)!important;color:var(--txt)!important;border:1px solid var(--linea)!important;box-shadow:var(--sombra);font-size:12px;font-weight:700}
+.tbCats button i{font-style:normal;font-size:27px;line-height:1}
+.tbCats button.on{background:var(--morado)!important;color:#fff!important;border-color:var(--morado)!important;box-shadow:0 10px 22px rgba(107,61,240,.35)}
+
+/* ---------- tarjetas de platos ---------- */
+html[data-estilo=tablero] .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+html[data-estilo=tablero][data-tema] .prod{background:var(--card)!important;border:1px solid var(--linea)!important;border-radius:20px;box-shadow:var(--sombra)!important;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--txt);text-align:left;padding:10px;display:flex;flex-direction:column}
+html[data-estilo=tablero][data-tema] .prod .foto{margin:0;height:104px;border-radius:14px;font-size:52px;overflow:hidden}
+html[data-estilo=tablero] .prod .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .estr{color:#ffc21a;font-size:13px;letter-spacing:2px;margin:9px 0 2px;line-height:1}
+html[data-estilo=tablero][data-tema] .prod .n{font-weight:800;font-size:15.5px;padding:2px 0 0;text-align:left;line-height:1.2;flex:1}
+.prod .pie{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
+html[data-estilo=tablero][data-tema] .prod .pr{color:var(--limaTxt)!important;font:800 16px "Plus Jakarta Sans",sans-serif!important;padding:0!important;text-align:left;white-space:nowrap}
+.prod .mas{flex:none;width:30px;height:30px;border-radius:9px;background:var(--morado);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;line-height:1;box-shadow:0 4px 12px rgba(107,61,240,.35)}
+html[data-estilo=tablero][data-tema] .prod.sel{border-color:var(--morado)!important;box-shadow:0 0 0 2px var(--morado),0 10px 22px rgba(107,61,240,.2)!important}
+html[data-estilo=tablero][data-tema] .prod .badge{background:var(--amar);color:#17123a!important;top:16px;right:16px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+html[data-estilo=tablero][data-tema] .prod .menos,html[data-estilo=tablero][data-tema] .prod .lapiz{top:16px;left:16px;background:rgba(255,255,255,.95)!important;color:var(--morado)!important;border-radius:10px}
+html[data-estilo=tablero][data-tema] .prod .lapiz{left:auto;right:16px;top:84px;bottom:auto}
+html[data-estilo=tablero][data-tema] .agregar{border:2px dashed var(--linea)!important;background:transparent!important;box-shadow:none!important;color:var(--gris);display:grid;place-items:center;text-align:center;min-height:200px}
+
+/* ---------- carrito / pedido ---------- */
+html[data-estilo=tablero][data-tema] .modal{background:rgba(23,18,58,.42)}
+html[data-estilo=tablero][data-tema] .modal .hoja{background:var(--card)!important;border:1px solid var(--linea);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-estilo=tablero][data-tema] .menu{border-color:var(--linea)}
+#carritoItems .menu{grid-template-columns:auto 1fr auto}
+.mini{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px;overflow:hidden;flex:none}
+.mini img{width:100%;height:100%;object-fit:cover}
+html[data-estilo=tablero][data-tema] .menu .p{color:var(--limaTxt)!important;font:800 15px "Plus Jakarta Sans",sans-serif!important}
+html[data-estilo=tablero][data-tema] .qty button{width:34px;height:34px;font-size:20px;border-radius:10px!important;background:var(--morado)!important;color:#fff!important}
+html[data-estilo=tablero][data-tema] .qty button:first-child{background:var(--moradoClaro)!important;color:var(--morado)!important;border:0}
+html[data-estilo=tablero][data-tema] .totalGrande b{color:var(--txt)!important;font-family:"Plus Jakarta Sans",sans-serif}
+html[data-estilo=tablero][data-tema] .totalGrande small{font:800 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.14em}
+html[data-estilo=tablero] .pagos button{border-radius:14px!important;padding:15px 4px}
+#tbVacio{display:none;text-align:center;color:var(--gris);padding:30px 10px}
+#tbVacio i{display:block;font-style:normal;font-size:46px;margin-bottom:8px}
+html[data-estilo=tablero][data-tema] .fab{border-radius:20px;background:var(--morado)!important;color:#fff}
+html[data-estilo=tablero][data-tema] .fab .num{background:var(--amar)!important;color:#17123a!important}
+
+/* ---------- barra inferior (teléfono) ---------- */
+html[data-estilo=tablero][data-tema] nav{background:var(--card)!important;border:1px solid var(--linea)!important;box-shadow:0 14px 34px rgba(40,20,110,.18)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:24px}
+html[data-estilo=tablero][data-tema] nav .pill{background:var(--amar)!important;border:0!important;border-radius:18px;box-shadow:0 6px 16px rgba(255,200,0,.35)!important}
+html[data-estilo=tablero][data-tema] nav button{color:var(--gris)!important;border-radius:18px}
+html[data-estilo=tablero][data-tema] nav button.on{color:#17123a!important}
+
+/* ---------- barra lateral morada oscura ---------- */
+html[data-estilo=tablero] #lat{background:linear-gradient(180deg,var(--lat1),var(--lat2))!important;color:#fff;border:0;border-radius:24px;box-shadow:0 30px 60px rgba(20,8,60,.45);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-estilo=tablero] #lat:before{display:none}
+html[data-estilo=tablero] #lat .marca{padding:6px 46px 16px 8px}
+html[data-estilo=tablero] #lat .logo{background:var(--amar);color:#17123a;border-radius:14px;box-shadow:none}
+html[data-estilo=tablero] #lat .marca b{font-style:italic;font-size:22px;font-weight:800;letter-spacing:-.02em}
+html[data-estilo=tablero] #lat .marca small,html[data-estilo=tablero] #lat .grupoL,html[data-estilo=tablero] #lat .yo small{color:rgba(217,211,245,.6)}
+html[data-estilo=tablero] #lat .busca{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:var(--latTxt)}
+html[data-estilo=tablero] #lat .busca input{color:#fff!important}
+html[data-estilo=tablero] #lat .grupoL{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:.14em}
+html[data-estilo=tablero] #lat .it{color:var(--latTxt);border-radius:12px;min-height:46px;font-size:15px}
+html[data-estilo=tablero] #lat .it.on,html[data-estilo=tablero][data-tema=blanco] #lat .it.on{background:var(--amar)!important;color:#17123a;border-color:transparent;font-weight:800;box-shadow:0 8px 20px rgba(255,210,31,.3)}
+html[data-estilo=tablero] #lat .it .cn{background:var(--amar);color:#17123a}
+html[data-estilo=tablero] #lat .it .pt{display:none}
+html[data-estilo=tablero] #lat .sub>div{border-left-color:rgba(255,255,255,.15)}
+html[data-estilo=tablero] #lat .sub button{color:var(--latTxt)}
+html[data-estilo=tablero] #lat .noche,html[data-estilo=tablero] #lat .yo b{color:#fff}
+html[data-estilo=tablero] #lat .interr[aria-pressed=true]{background:var(--amar)}
+html[data-estilo=tablero] #lat .yo{border-top-color:rgba(255,255,255,.12)}
+html[data-estilo=tablero] #lat .avY{background:var(--amar);color:#17123a;border-color:transparent}
+html[data-estilo=tablero] #lat .avY:after{border-color:var(--lat2)}
+.tbPromo{position:relative;overflow:hidden;margin:10px 2px 6px;border-radius:18px;padding:14px;background:linear-gradient(135deg,#3b1a8a,#5a2bc0);color:#fff}
+.tbPromo:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 16px,rgba(255,255,255,.06) 16px 18px);pointer-events:none}
+.tbPromo .b{font:900 15px/1.05 "Plus Jakarta Sans",sans-serif;color:var(--amar);text-transform:uppercase;letter-spacing:.02em}
+.tbPromo small{display:block;margin-top:4px;color:#e8e1ff;font-size:12px}
+.tbPromo .gr{display:inline-block;margin-top:8px;background:var(--verde);color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:5px 10px}
+
+/* ---------- Ajustes: foto del menú ---------- */
+.fotoMenu{flex:0 0 46px!important;width:46px;height:46px;border-radius:12px!important;padding:0;overflow:hidden;display:grid;place-items:center;font-size:20px;background:var(--moradoClaro)!important;color:var(--morado)!important}
+.fotoMenu img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- otros ---------- */
+html[data-estilo=tablero][data-tema] .grande{background:linear-gradient(135deg,var(--morado),var(--morado2))!important;color:#fff!important;border:0!important;box-shadow:0 12px 26px rgba(107,61,240,.3)!important}
+html[data-estilo=tablero][data-tema] .grande small{color:#e4dcff!important;font-family:"Plus Jakarta Sans",sans-serif}
+html[data-estilo=tablero][data-tema] .grande b{color:var(--amar)!important}
+html[data-estilo=tablero][data-tema] .grande:before{display:none}
+html[data-estilo=tablero][data-tema] .caja{background:var(--vidrio2)!important;border-color:var(--linea)!important}
+html[data-estilo=tablero][data-tema] .billetes button,html[data-estilo=tablero][data-tema] .teclado button{background:var(--vidrio2)!important;color:var(--txt)!important;border:1px solid var(--linea)}
+html[data-estilo=tablero][data-tema] .billetes button.on{background:var(--morado)!important;color:#fff!important}
+html[data-estilo=tablero][data-tema] .toast{background:#17123a!important;color:#fff;border:0}
+html[data-estilo=tablero][data-tema] .exito i{background:radial-gradient(circle at 35% 30%,#fff3a0,var(--amar2));color:#17123a}
+html[data-estilo=tablero][data-tema] .exito i:before{border-color:var(--amar)}
+html[data-estilo=tablero][data-tema] .splash{background:radial-gradient(70% 45% at 50% 48%,#4a1fb0 0%,#22095a 60%,#0b0420 100%)}
+html[data-estilo=tablero][data-tema] .splash .logo{background:var(--amar);border-radius:30px;box-shadow:0 20px 60px rgba(255,210,31,.35)}
+html[data-estilo=tablero][data-tema] .splash h1 span{color:var(--amar)}
+html[data-estilo=tablero][data-tema] .splash .barra i{background:var(--amar)}
+html[data-estilo=tablero] .v-onda{background:rgba(107,61,240,.25)}
+html[data-estilo=tablero] #snack{background:#17123a;color:#fff}
+html[data-estilo=tablero] #snack button{background:var(--amar);color:#17123a}
+html[data-estilo=tablero] #snack i{background:var(--amar)}
+html[data-estilo=tablero] #btnFiltrar.on,html[data-estilo=tablero] #mFiltro .chips button.sel,html[data-estilo=tablero] #mFiltro .pieF .prim{background:var(--morado)!important;color:#fff!important;border-color:var(--morado)}
+html[data-estilo=tablero] #filtrosAct button{background:var(--moradoClaro);border-color:var(--morado)}
+
+/* ---------- tableta y PC: barra lateral fija + panel de pedido a la derecha ---------- */
+@media (min-width:700px){
+  .tbTop{grid-template-columns:1.7fr 1fr}
+  .tbBusca{display:flex}
+  .tbBanner h2{font-size:36px}
+  .tbBanner .ft{width:150px;height:150px;font-size:80px}
+}
+html.tb-ancho #lat{transform:none!important;top:16px;bottom:16px;left:16px;width:236px;z-index:20;box-shadow:0 20px 50px rgba(20,8,60,.25)}
+html.tb-ancho #lat .cerrarL,html.tb-ancho #veloLat,html.tb-ancho #btnLat,html.tb-ancho nav,html.tb-ancho .fab{display:none!important}
+html.tb-ancho body{padding-left:266px}
+html.tb-ancho body.tb-vender{padding-right:372px}
+html.tb-ancho main{max-width:1000px;padding-bottom:40px}
+html.tb-ancho header{max-width:1000px;margin:0 auto}
+html.tb-ancho body.tb-vender #mCarrito{position:fixed;inset:16px 16px 16px auto;width:340px;z-index:20;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:1;visibility:visible;display:block;transition:none}
+html.tb-ancho body:not(.tb-vender) #mCarrito:not(.ver){display:none}
+html.tb-ancho body.tb-vender #mCarrito .hoja{transform:none!important;height:100%;max-height:none;border-radius:24px;padding:18px;box-shadow:var(--sombra)}
+html.tb-ancho body.tb-vender #mCarrito .hoja:before{display:none}
+html.tb-ancho body.tb-vender #mCarrito h3{font-size:20px}
+html.tb-ancho #mCarrito.tb-vacio #tbVacio{display:block}
+html.tb-ancho #mCarrito.tb-vacio .totalGrande,html.tb-ancho #mCarrito.tb-vacio .pagos,html.tb-ancho #mCarrito.tb-vacio .row,html.tb-ancho #mCarrito.tb-vacio label,html.tb-ancho #mCarrito.tb-vacio .trato{display:none!important}
+html.tb-ancho #btnSeguir{display:none}
+html.tb-ancho #snack{bottom:24px}
+/* ajustes finos */
+.tbBanner .pz b,.tbBanner .pz button,.tbBanner .nom{white-space:nowrap}
+html[data-estilo=tablero] #lat .marca b{font-size:20px;white-space:nowrap}
+html[data-estilo=tablero] #lat .marca small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:150px}
+html[data-estilo=tablero] #lat .noche span:nth-child(2){white-space:nowrap}
+html.tb-ancho #lat{width:252px}
+html.tb-ancho body{padding-left:282px}
+@media (max-width:699px){.tbTurno .bt{display:none}.tbTurno p{margin:0}.tbBanner{min-height:150px}}
+.tbBanner{grid-template-columns:minmax(0,1fr) auto}
+html.tb-ancho .tbBanner .ft{width:118px;height:118px;font-size:62px}
+@media (max-width:420px){.tbBanner .ft{width:96px;height:96px;font-size:52px}.tbBanner h2{font-size:27px}}
+.tbBanner h2 span{white-space:nowrap}html.tb-ancho .tbBanner h2{font-size:32px}
+/* mezcla: sin «Caja de hoy»; el turno acompaña al banner */
+.tbLado:empty{display:none}
+.tbTop:has(.tbLado:empty){grid-template-columns:1fr}
+.tbTurno{display:flex;flex-direction:column;justify-content:center}
+
+/* =============================================================
+   Paleta 3 · morado y mostaza (v3.0)
+   Formas limpias (tarjetas blancas, sombra suave, botones redondos) con morado #5B3FD1,
+   mostaza #F2B632, fondo lavanda muy claro y texto casi negro morado.
+   Solo colores, sombras y letras: las animaciones siguen igual.
+   ============================================================= */
+html[data-estilo=tablero][data-tema=blanco]{
+  --morado:#5B3FD1;--morado2:#4A31B8;--moradoClaro:#ECE7FC;--moradoTxt:#43299E;
+  --must:#F2B632;--must2:#E0A21A;--mustClaro:#FCEBC4;--mustTxt:#3D2A00;--chip:#EEECF6;
+  --amar:#F2B632;--amar2:#E0A21A;--naranja:#F2B632;
+  --fondo:#F5F4FA;--card:#fff;--txt:#1B1630;--gris:#86819E;--linea:#E9E6F3;--vidrio2:#F5F4FA;
+  --lat1:#231A47;--lat2:#1B1630;--latTxt:#D8D3EE;
+  --lima:#5B3FD1;--lima2:#4A31B8;--limaTxt:#5B3FD1;--tinta:#fff;--azulTxt:#5B3FD1;
+  --tarj:#5B3FD1;--efec:#F2B632;--fiado:#43299E;--amarillo:#F2B632;
+  --sombra:0 4px 16px rgba(40,25,110,.07),0 1px 3px rgba(40,25,110,.05)}
+html[data-estilo=tablero][data-tema=oscuro]{
+  --morado:#8B74F0;--morado2:#7258E8;--moradoClaro:#2B2452;--moradoTxt:#CFC4FF;
+  --must:#F2B632;--must2:#E0A21A;--mustClaro:#3A3018;--mustTxt:#3D2A00;--chip:#2A2546;
+  --amar:#F2B632;--amar2:#E0A21A;--naranja:#F2B632;
+  --fondo:#121022;--card:#1D1934;--txt:#F4F2FB;--gris:#A29DBD;--linea:#2E2950;--vidrio2:#252041;
+  --lat1:#1D1934;--lat2:#15122A;--latTxt:#D8D3EE;
+  --lima:#8B74F0;--lima2:#7258E8;--limaTxt:#B8A8FF;--tinta:#fff;--azulTxt:#B8A8FF;
+  --tarj:#8B74F0;--efec:#F2B632;--fiado:#CFC4FF;--amarillo:#F2B632;
+  --sombra:0 4px 16px rgba(0,0,0,.35)}
+html[data-estilo=tablero][data-tema] body,html[data-estilo=tablero] button,html[data-estilo=tablero] input,html[data-estilo=tablero] select{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif!important}
+
+/* cabecera */
+html[data-estilo=tablero][data-tema] header h1{font-weight:800;letter-spacing:-.01em}
+html[data-estilo=tablero] .tbAv{background:var(--must);color:var(--mustTxt);border-radius:50%}
+html[data-estilo=tablero] #btnLat,html[data-estilo=tablero][data-tema] #btnTema,html[data-estilo=tablero] .tbIco{border-radius:50%!important;border:0!important}
+
+/* banner «Plato del día»: morado profundo con letras mostaza */
+.tbBanner{background:radial-gradient(circle,rgba(255,255,255,.10) 1px,transparent 1.6px) 0 0/18px 18px,radial-gradient(120% 120% at 80% 20%,#6E52E6 0%,#4A31B8 50%,#2A1C72 100%);box-shadow:0 12px 28px rgba(74,49,184,.3)}
+.tbBanner:before,.tbBanner:after{display:none}
+.tbBanner .tag{background:var(--must);color:var(--mustTxt);transform:none;border-radius:99px}
+.tbBanner h2 span{color:var(--must)}
+.tbBanner .pz button{background:var(--must)!important;color:var(--mustTxt)!important;border-radius:99px!important}
+.tbBanner .ft{background:rgba(255,255,255,.14);box-shadow:0 0 0 8px rgba(242,182,50,.18)}
+.tbTurno .bt .p{background:var(--morado)!important}
+.tbTurno .bt .o{color:var(--morado)!important;border-color:var(--morado)!important}
+.tbTurno .bt button{border-radius:99px!important}
+
+/* títulos de sección: tarjeta blanca con cuadrito mostaza */
+html[data-estilo=tablero][data-tema] .cat{background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:var(--sombra)}
+html[data-estilo=tablero][data-tema] .cat .ico{display:grid;width:34px;height:34px;border-radius:10px;background:var(--mustClaro)!important;color:var(--mustTxt);font-size:18px}
+html[data-estilo=tablero][data-tema] .cat span:not(:empty){background:var(--moradoClaro);border:0;box-shadow:none;color:var(--moradoTxt);font-size:13px}
+html[data-estilo=tablero][data-tema] .cat .cerrarSec{background:var(--chip)!important;color:var(--txt)!important;border-radius:50%!important;width:34px;height:34px}
+
+/* categorías: cuadros con icono, la elegida en morado */
+.tbCats button{border:0!important;box-shadow:var(--sombra)}
+.tbCats button.on{background:var(--morado)!important;border-color:var(--morado)!important;box-shadow:0 8px 20px rgba(91,63,209,.32)}
+
+/* tarjetas de platos */
+html[data-estilo=tablero][data-tema] .prod{border:0!important;border-radius:16px;padding:0;box-shadow:var(--sombra)!important;overflow:hidden}
+html[data-estilo=tablero][data-tema] .prod .foto{border-radius:0;height:112px}
+.prod .estr{margin:10px 12px 2px;color:var(--must)}
+html[data-estilo=tablero][data-tema] .prod .n{padding:2px 12px 0;font-weight:600;color:var(--txt)}
+.prod .pie{padding:4px 12px 12px}
+html[data-estilo=tablero][data-tema] .prod .pr{color:var(--limaTxt)!important;font-weight:800!important}
+.prod .mas{border-radius:50%;background:var(--morado);box-shadow:0 4px 12px rgba(91,63,209,.35)}
+html[data-estilo=tablero][data-tema] .prod.sel{box-shadow:0 0 0 2.5px var(--morado),var(--sombra)!important}
+html[data-estilo=tablero][data-tema] .prod .badge{background:var(--must);color:var(--mustTxt)!important;top:8px;right:8px}
+html[data-estilo=tablero][data-tema] .prod .menos{top:8px;left:8px;border-radius:50%;color:var(--morado)!important}
+html[data-estilo=tablero][data-tema] .prod .lapiz{top:72px;right:8px;border-radius:50%}
+html[data-estilo=tablero][data-tema] .agregar{min-height:190px}
+
+/* botones */
+html[data-estilo=tablero][data-tema] button{border-radius:16px}
+html[data-estilo=tablero][data-tema] .sec,html[data-estilo=tablero][data-tema] .trato button{background:var(--moradoClaro)!important;color:var(--moradoTxt)!important}
+html[data-estilo=tablero][data-tema] .efec{background:var(--must)!important;color:var(--mustTxt)!important;box-shadow:0 8px 18px rgba(242,182,50,.35)}
+html[data-estilo=tablero][data-tema] .tarj{background:var(--morado)!important;color:#fff!important;box-shadow:0 8px 18px rgba(91,63,209,.28)}
+html[data-estilo=tablero][data-tema] .mixto{background:linear-gradient(90deg,var(--mustClaro),var(--moradoClaro))!important;color:var(--txt)!important}
+html[data-estilo=tablero][data-tema] .fiado{background:var(--moradoClaro)!important;color:var(--moradoTxt)!important;box-shadow:inset 0 0 0 1.5px rgba(91,63,209,.25)}
+html[data-estilo=tablero][data-tema] .rojo{background:#FDECEE!important;color:#C0283A!important;border:0!important}
+html[data-estilo=tablero][data-tema=oscuro] .rojo{background:#3A1E28!important;color:#FF8A9A!important}
+html[data-estilo=tablero][data-tema] .qty button{border-radius:50%!important}
+html[data-estilo=tablero][data-tema] .qty button:first-child{background:var(--chip)!important;color:var(--txt)!important}
+html[data-estilo=tablero][data-tema] .totalGrande b{color:var(--txt)!important}
+html[data-estilo=tablero][data-tema] .billetes button{background:var(--chip)!important;border:0}
+html[data-estilo=tablero][data-tema] .billetes button.on{background:var(--morado)!important;color:#fff!important}
+html[data-estilo=tablero][data-tema] input:focus,html[data-estilo=tablero][data-tema] select:focus{border-color:var(--morado)!important;box-shadow:0 0 0 4px rgba(91,63,209,.15)!important}
+html[data-estilo=tablero][data-tema] .modal .hoja{border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(27,22,48,.14)}
+html[data-estilo=tablero][data-tema] .modal{background:rgba(27,22,48,.35)}
+
+/* barra inferior: blanca flotante, pestaña activa mostaza */
+html[data-estilo=tablero][data-tema] nav{background:rgba(255,255,255,.94)!important;border:0!important;border-radius:40px;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;box-shadow:0 10px 30px rgba(40,25,110,.14)!important}
+html[data-estilo=tablero][data-tema=oscuro] nav{background:rgba(29,25,52,.94)!important}
+html[data-estilo=tablero][data-tema] nav .pill{background:var(--must)!important;border-radius:34px;box-shadow:0 6px 16px rgba(242,182,50,.4)!important}
+html[data-estilo=tablero][data-tema] nav button.on{color:var(--mustTxt)!important}
+html[data-estilo=tablero][data-tema] .fab{border-radius:50%;background:#D9D5E8!important;color:#fff}
+html[data-estilo=tablero][data-tema] .fab.activo{background:var(--morado)!important;box-shadow:0 10px 24px rgba(91,63,209,.4)}
+html[data-estilo=tablero][data-tema] .fab .num{background:var(--must)!important;color:var(--mustTxt)!important}
+
+/* barra lateral morada oscura (tableta), activo mostaza */
+html[data-estilo=tablero] #lat{background:linear-gradient(180deg,var(--lat1),var(--lat2))!important;color:#fff}
+html[data-estilo=tablero] #lat .logo,html[data-estilo=tablero] #lat .avY{background:var(--must);color:var(--mustTxt)}
+html[data-estilo=tablero] #lat .marca b{font-style:normal}
+html[data-estilo=tablero] #lat .it.on,html[data-estilo=tablero][data-tema=blanco] #lat .it.on{background:var(--must)!important;color:var(--mustTxt);box-shadow:0 8px 20px rgba(242,182,50,.3);border-radius:99px}
+html[data-estilo=tablero] #lat .it .cn{background:var(--must);color:var(--mustTxt)}
+html[data-estilo=tablero] #lat .interr[aria-pressed=true]{background:var(--must)}
+.tbPromo{background:radial-gradient(circle,rgba(255,255,255,.10) 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(135deg,#5B3FD1,#3A2796)}
+.tbPromo:before{display:none}
+.tbPromo .b{color:var(--must)}
+.tbPromo .gr{background:var(--must);color:var(--mustTxt)}
+
+/* inicio, aviso, ✓ y «Deshacer» */
+html[data-estilo=tablero][data-tema] .splash{background:radial-gradient(70% 50% at 50% 45%,#5B3FD1 0%,#2A1C72 60%,#0E0A24 100%)}
+html[data-estilo=tablero][data-tema] .splash .logo{background:var(--must);border-radius:30px;box-shadow:0 20px 50px rgba(242,182,50,.35)}
+html[data-estilo=tablero][data-tema] .splash h1 span{color:var(--must)}
+html[data-estilo=tablero][data-tema] .splash .barra i{background:var(--must)}
+html[data-estilo=tablero][data-tema] .toast{background:rgba(27,22,48,.95)!important}
+html[data-estilo=tablero][data-tema] .exito i{background:radial-gradient(circle at 35% 30%,#FFE08A,#F2B632);color:var(--mustTxt)}
+html[data-estilo=tablero][data-tema] .exito i:before{border-color:var(--must)}
+html[data-estilo=tablero] .v-onda{background:rgba(91,63,209,.22)}
+html[data-estilo=tablero] #snack{background:#1B1630}
+html[data-estilo=tablero] #snack button{background:var(--must);color:var(--mustTxt)}
+html[data-estilo=tablero] #snack i{background:var(--must)}
+html[data-estilo=tablero][data-tema] .grande{background:linear-gradient(135deg,#6E52E6,#4A31B8)!important;box-shadow:0 12px 26px rgba(74,49,184,.3)!important}
+html[data-estilo=tablero][data-tema] .grande b{color:var(--must)!important}
+html[data-estilo=tablero] #btnFiltrar.on,html[data-estilo=tablero] #mFiltro .chips button.sel,html[data-estilo=tablero] #mFiltro .pieF .prim{background:var(--morado)!important;color:#fff!important}
+html[data-estilo=tablero] #filtrosAct button{background:var(--moradoClaro);border-color:var(--morado)}
+/* «Atiende» debajo de la fecha */
+html[data-estilo=tablero][data-tema] header small#hFecha,html[data-estilo=tablero][data-tema] header small.hAtiende{display:block}
+html[data-estilo=tablero][data-tema] header small.hAtiende{margin-top:4px;display:inline-block;background:var(--moradoClaro);color:var(--moradoTxt);font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:99px}
+html[data-estilo=tablero][data-tema] header small.hAtiende{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}html[data-estilo=tablero] header .hizq{min-width:0}
+@media (max-width:520px){html[data-estilo=tablero][data-tema] #btnTema,html[data-estilo=tablero] .tbIco{display:none!important}}
+/* «Caja de hoy» solo en tableta/PC (como «Balance» en la referencia) */
+.tbSaldo{display:none!important}
+html.tb-ancho .tbSaldo{display:flex!important;background:linear-gradient(135deg,#6E52E6,#4A31B8)}
+html.tb-ancho .tbSaldo button i{background:var(--must);color:var(--mustTxt)}
+html.tb-ancho .tbSaldo button+button i{background:#fff;color:var(--morado)}
+/* tableta: barra lateral oscura con letras claras, panel de pedido con botón grande abajo */
+html.tb-ancho #lat .marca b,html.tb-ancho #lat .noche,html.tb-ancho #lat .yo b{color:#fff}
+html.tb-ancho #lat .it{color:var(--latTxt)}
+html.tb-ancho #lat .sub button{color:var(--latTxt)}
+html.tb-ancho #lat .busca{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+html.tb-ancho #lat .busca input{color:#fff!important}
+html.tb-ancho body.tb-vender #mCarrito .hoja{display:flex;flex-direction:column}
+html.tb-ancho body.tb-vender #mCarrito #carritoItems{flex:0 1 auto;overflow-y:auto}
+html.tb-ancho body.tb-vender #mCarrito .totalGrande{margin-top:auto;background:var(--fondo);border-radius:16px;padding:10px}
+/* tableta horizontal (iPad ~1180 px): columnas más justas */
+html.tb-ancho #lat{width:220px}
+html.tb-ancho body{padding-left:250px}
+html.tb-ancho body.tb-vender{padding-right:350px}
+html.tb-ancho body.tb-vender #mCarrito{width:320px}
+html.tb-ancho .tbBusca{display:none}
+html.tb-ancho header h1{white-space:nowrap}
+html.tb-ancho .tbTop{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+html.tb-ancho .tbBanner{padding:16px}
+html.tb-ancho .tbBanner .ft{width:96px;height:96px;font-size:52px}
+html.tb-ancho .tbBanner h2{font-size:28px}
+html.tb-ancho .tbSaldo .s b{font-size:18px}
+html.tb-ancho .tbSaldo button{width:54px}
+html.tb-ancho #lat .sub button{min-height:36px;font-size:14px}
+@media (max-height:900px){html.tb-ancho .tbPromo{display:none}}
+@media (min-width:1400px){html.tb-ancho .tbBusca{display:flex}html.tb-ancho #lat{width:240px}html.tb-ancho body{padding-left:272px}html.tb-ancho body.tb-vender{padding-right:380px}html.tb-ancho body.tb-vender #mCarrito{width:350px}}
+html.tb-ancho .tbSaldo{gap:6px;padding:10px;min-width:0}
+html.tb-ancho .tbSaldo .s{min-width:0;padding:8px 10px}
+html.tb-ancho .tbSaldo .s b{font-size:16px}
+html.tb-ancho .tbSaldo button{width:50px;font-size:11px!important}
+html.tb-ancho .tbSaldo button i{width:38px;height:36px;font-size:17px}
+html.tb-ancho .tbLado,html.tb-ancho .tbTurno{min-width:0}
+html.tb-ancho .tbTurno .bt{flex-wrap:wrap}
+html.tb-ancho #lat .noche{gap:10px;padding:0 8px}
+html.tb-ancho #lat .interr{flex:none}
