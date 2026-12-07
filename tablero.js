@@ -101,6 +101,25 @@
     if (ancho.matches && window.pintarLat) pintarLat();
   }
   (ancho.addEventListener ? ancho.addEventListener('change', modo) : ancho.addListener(modo));
+
+  /* ---------- teclado en tableta: el pedido se encoge al espacio libre ---------- */
+  var vv = window.visualViewport, car = $('mCarrito');
+  function teclado() {
+    var alto = vv ? vv.height : innerHeight, arriba = vv ? vv.offsetTop : 0;
+    if (window.__altoPrueba) { alto = window.__altoPrueba; arriba = 0; }
+    var tapa = innerHeight - alto, abierto = ancho.matches && tapa > 120;
+    R.classList.toggle('tb-teclado', abierto);
+    if (abierto) { car.style.top = (arriba + 10) + 'px'; car.style.bottom = 'auto'; car.style.height = (alto - 20) + 'px'; }
+    else { car.style.top = car.style.bottom = car.style.height = ''; }
+  }
+  window.ajustarTeclado = teclado;
+  if (vv) { vv.addEventListener('resize', teclado); vv.addEventListener('scroll', teclado); }
+  addEventListener('resize', teclado);
+  car.addEventListener('focusin', function (e) {
+    if (!ancho.matches || !e.target.matches('input')) return;
+    setTimeout(function () { teclado(); e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 350);
+  });
+  car.addEventListener('focusout', function () { setTimeout(teclado, 300); });
   document.body.classList.add('tb-vender');
   modo(); pintarVender();
 })();
