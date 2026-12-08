@@ -97,7 +97,7 @@
 
   function modo() {
     R.classList.toggle('tb-ancho', ancho.matches);
-    $('lat').setAttribute('aria-hidden', ancho.matches ? 'false' : 'true');
+    $('lat').setAttribute('aria-hidden', 'true');
     if (ancho.matches && window.pintarLat) pintarLat();
   }
   (ancho.addEventListener ? ancho.addEventListener('change', modo) : ancho.addListener(modo));

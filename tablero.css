@@ -397,3 +397,11 @@ html.tb-teclado body.tb-vender #mCarrito .totalGrande b{font-size:30px}
 html.tb-teclado body.tb-vender #mCarrito .pagos{gap:6px;margin-top:8px}
 html.tb-teclado body.tb-vender #mCarrito .pagos button{padding:11px 4px}
 html.tb-teclado body.tb-vender #mCarrito .row{display:none}
+/* ---------- v3.2: en tableta sin barra lateral; en Vender bastan los botones Fiados/Cierre; en las otras vistas la barra de abajo para volver ---------- */
+html.tb-ancho #lat{display:none!important}
+html.tb-ancho body{padding-left:24px!important}
+html.tb-ancho main{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+html.tb-ancho nav{display:grid!important;left:24px;right:24px;max-width:520px;z-index:15}
+html.tb-ancho body.tb-vender nav{display:none!important}
+html.tb-ancho body.tb-vender main{padding-bottom:40px!important}
+html.tb-ancho #snack{bottom:calc(104px + env(safe-area-inset-bottom))}
